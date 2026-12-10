@@ -1009,13 +1009,97 @@
       }
     }
 
+    /* 60fps Compositor-Only Motion System (Stripe / Linear / Apple style) */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 250;
+      pointer-events: none;
+    }
+
+    @keyframes heroRise {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes heroPanelIn {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.975);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardSwap {
+      0% { opacity: 0.45; transform: translateY(5px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero-beat-1 { animation: heroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+    .hero-beat-2 { animation: heroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both; }
+    .hero-beat-3 { animation: heroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both; }
+    .hero-panel-in { animation: heroPanelIn 720ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both; }
+    .is-swapping { animation: cardSwap 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    /* Scroll-Triggered Entrance (Animate once, compositor-only) */
+    .aos {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1), transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--aos-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .aos.in-view {
+      opacity: 1;
+      transform: translateY(0);
+      will-change: auto;
+    }
+
+    @media (hover: hover) {
+      .feature-tile:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+      }
+      .cmd-card:hover {
+        background: #1C2332;
+        border-color: #3B4761;
+        transform: translateY(-2px);
+      }
+      .hero-btn-primary:hover,
+      .cta-button:hover {
+        transform: translateY(-1px);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .scroll-progress { display: none; }
+      .hero-beat-1, .hero-beat-2, .hero-beat-3, .hero-panel-in, .is-swapping { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+      .aos { opacity: 1 !important; transform: none !important; transition: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- 1. Navbar -->
@@ -1115,11 +1199,11 @@
     <section class="hero-band">
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-title">Built for<br />your Discord<br />server.</h1>
-          <p class="hero-subtitle">
+          <h1 class="hero-title hero-beat-1">Built for<br />your Discord<br />server.</h1>
+          <p class="hero-subtitle hero-beat-2">
             <b>48 kHz Fullband voice music</b> for YouTube, Mixes, and Spotify playlists, paired with natural server chat, Roast Mode, and quiet moderation.
           </p>
-          <div class="hero-buttons">
+          <div class="hero-buttons hero-beat-3">
             <a
               class="hero-btn-primary"
               href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
@@ -1131,7 +1215,7 @@
         </div>
 
         <!-- Authentic Discord Message + Live Interactive Music Panel -->
-        <div class="discord-window" aria-label="Live Discord Rize music panel preview">
+        <div class="discord-window hero-panel-in" aria-label="Live Discord Rize music panel preview">
           <div class="discord-msg">
             <img class="discord-avatar" src="assets/rize_discord_avatar.png" alt="Rize bot avatar" width="40" height="40" />
             <div class="discord-body">
@@ -1455,6 +1539,12 @@
       else { idx = (idx + 1) % TRACKS.length; pct = 18; }
       elStatus.textContent = `Playing ${TRACKS[idx].title}`;
       renderPanel();
+      const cardEl = document.querySelector(".rize-card");
+      if (cardEl) {
+        cardEl.classList.remove("is-swapping");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("is-swapping");
+      }
     });
     btnQueue.addEventListener("click", () => {
       const open = elQueue.classList.toggle("open");
@@ -1550,6 +1640,51 @@
       renderCmds(t.getAttribute("data-cat"));
     }));
     renderCmds("all");
+
+    // 60fps Scroll Progress Bar + Staggered IntersectionObserver Choreography
+    const progressEl = document.getElementById("scroll-progress");
+    if (progressEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressEl.style.transform = `scaleX(${ratio})`;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+    const aosTargets = [
+      ...document.querySelectorAll(".white-intro, .preview-row, .blue-head, .feature-tile, .cmd-header, .cta-box"),
+    ];
+    const isMobile = window.innerWidth <= 768;
+    const tileStep = isMobile ? 25 : 42;
+    let tileIdx = 0;
+    aosTargets.forEach((el) => {
+      el.classList.add("aos");
+      if (el.classList.contains("feature-tile")) {
+        el.style.setProperty("--aos-delay", `${(tileIdx % 6) * tileStep}ms`);
+        tileIdx += 1;
+      }
+    });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" });
+      aosTargets.forEach((el) => io.observe(el));
+    } else {
+      aosTargets.forEach((el) => el.classList.add("in-view"));
+    }
   </script>
 </body>
 </html>
