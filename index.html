@@ -1276,7 +1276,7 @@
 
               <div class="rize-card">
                 <div class="rize-art">
-                  <img src="assets/rize_discord_avatar.png" alt="Now playing artwork" width="86" height="86" />
+                  <img id="demo-art" src="https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/300x300bb.jpg" alt="Now playing artwork" width="86" height="86" />
                 </div>
                 <div class="rize-info">
                   <div class="rize-track" id="demo-title">Starboy</div>
@@ -1521,17 +1521,55 @@
       mobBtn.setAttribute("aria-expanded", "false");
     }));
 
-    // Live Interactive Rize Music Panel Demo
+    // Live Interactive Rize Music Panel — Real 10-Second Auto-Mixing Audio Previews!
+    const RIZE_LOGO = "assets/rize_discord_avatar.png";
     const TRACKS = [
-      { title: "Starboy", artist: "The Weeknd ft. Daft Punk", dur: "3:50", req: "INSANO!" },
-      { title: "Blinding Lights", artist: "The Weeknd", dur: "3:20", req: "INSANO!" },
-      { title: "Die With A Smile", artist: "Lady Gaga & Bruno Mars", dur: "4:11", req: "AYYU945" },
-      { title: "FE!N", artist: "Travis Scott ft. Playboi Carti", dur: "3:11", req: "INSANO!" },
+      {
+        title: "Starboy",
+        artist: "The Weeknd ft. Daft Punk",
+        dur: "3:50",
+        req: "INSANO!",
+        art: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/300x300bb.jpg",
+        src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/11/71/d6/1171d6ad-3c96-e027-2af6-58028426588c/mzaf_15137631797407745471.plus.aac.p.m4a",
+      },
+      {
+        title: "Blinding Lights",
+        artist: "The Weeknd",
+        dur: "3:20",
+        req: "INSANO!",
+        art: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/61/e7/3f/61e73f94-018d-5f50-50ec-8521952bc72e/20UM1IM11629.rgb.jpg/300x300bb.jpg",
+        src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/73/ca/1273ca46-233a-5331-189b-25ac1d656533/mzaf_976341070785891411.plus.aac.p.m4a",
+      },
+      {
+        title: "Die With A Smile",
+        artist: "Lady Gaga & Bruno Mars",
+        dur: "4:11",
+        req: "AYYU945",
+        art: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/11/ae/f2/11aef294-f57c-bab9-c9fc-529162984e62/24UMGIM85348.rgb.jpg/300x300bb.jpg",
+        src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/6a/99/076a99ed-b946-431b-6f1f-54fa187ca5bd/mzaf_8102882277995122875.plus.aac.p.m4a",
+      },
+      {
+        title: "FE!N",
+        artist: "Travis Scott ft. Playboi Carti",
+        dur: "3:11",
+        req: "INSANO!",
+        art: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7d/4f/94/7d4f9468-56e1-3a2d-7186-c8088170ef58/196871341899.jpg/300x300bb.jpg",
+        src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/61/9a/ce619acc-40f8-5bf0-c6d8-5649dacc5d3c/mzaf_9048266760750013994.plus.aac.p.m4a",
+      },
     ];
     const FILTERS = ["Original HD", "Bass Boost", "Slowed + Reverb", "Nightcore", "8D Spatial"];
     const VOLS = [100, 75, 50, 25];
+    const CLIP_SECONDS = 10.5; // Short smooth mix clip per song (~10.5s with soft fade-in/out)
 
-    let idx = 0, playing = true, fIdx = 0, vIdx = 0, loopOn = false, pct = 30;
+    let idx = 0, playing = true, fIdx = 0, vIdx = 1, loopOn = false, pct = 15;
+    let audioUnlocked = false;
+    let clipStartTs = 0;
+    let fadeTimer = null;
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.crossOrigin = "anonymous";
+
+    const elArt = document.getElementById("demo-art");
     const elTitle = document.getElementById("demo-title");
     const elArtist = document.getElementById("demo-artist");
     const elMeta = document.getElementById("demo-meta");
@@ -1549,12 +1587,93 @@
     const btnLoop = document.getElementById("btn-loop");
     const btnStop = document.getElementById("btn-stop");
 
+    function targetVolume() {
+      return (VOLS[vIdx] / 100) * 0.65;
+    }
+
+    function applyAudioFilter() {
+      const f = FILTERS[fIdx];
+      if (f === "Slowed + Reverb") {
+        audio.playbackRate = 0.85;
+        audio.preservesPitch = false;
+      } else if (f === "Nightcore") {
+        audio.playbackRate = 1.18;
+        audio.preservesPitch = false;
+      } else {
+        audio.playbackRate = 1.0;
+        audio.preservesPitch = true;
+      }
+    }
+
+    function animateCardSwap() {
+      const cardEl = document.querySelector(".rize-card");
+      if (cardEl) {
+        cardEl.classList.remove("is-swapping");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("is-swapping");
+      }
+    }
+
+    function startClip(trackIndex, animate = false) {
+      idx = trackIndex % TRACKS.length;
+      playing = true;
+      pct = 4;
+      const t = TRACKS[idx];
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      audio.src = t.src;
+      audio.currentTime = 0;
+      audio.volume = 0.02;
+      applyAudioFilter();
+      clipStartTs = performance.now();
+      if (animate) animateCardSwap();
+      renderPanel();
+
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audioUnlocked = true;
+          // Smooth 900ms fade-in
+          const tv = targetVolume();
+          let step = 0;
+          fadeTimer = setInterval(() => {
+            step += 1;
+            audio.volume = Math.min(tv, (step / 15) * tv);
+            if (step >= 15) { clearInterval(fadeTimer); fadeTimer = null; }
+          }, 60);
+        }).catch(() => {
+          // Browser blocked unmuted autoplay until first click/tap
+          audioUnlocked = false;
+        });
+      }
+    }
+
+    function stopAudioSmooth() {
+      playing = false;
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      const startV = audio.volume;
+      if (!audio.paused && startV > 0.02) {
+        let step = 0;
+        fadeTimer = setInterval(() => {
+          step += 1;
+          audio.volume = Math.max(0, startV * (1 - step / 8));
+          if (step >= 8) {
+            clearInterval(fadeTimer);
+            fadeTimer = null;
+            audio.pause();
+          }
+        }, 45);
+      } else {
+        audio.pause();
+      }
+    }
+
     function renderPanel() {
       if (!playing) {
         elTitle.textContent = "No track playing";
         elArtist.textContent = "Paste a link or press Play";
         elMeta.textContent = "";
         elBar.classList.add("hidden");
+        if (elArt) elArt.src = RIZE_LOGO;
       } else {
         const t = TRACKS[idx];
         elTitle.textContent = t.title;
@@ -1562,6 +1681,7 @@
         elMeta.textContent = `${t.dur}  ·  ${t.req}`;
         elBar.classList.remove("hidden");
         elFill.style.width = `${pct}%`;
+        if (elArt) elArt.src = t.art;
       }
       elFTag.textContent = FILTERS[fIdx];
       btnFilter.textContent = fIdx === 0 ? "Filter" : FILTERS[fIdx];
@@ -1578,60 +1698,76 @@
       `).join("");
     }
 
-    btnPlay.addEventListener("click", () => {
-      if (!playing) { playing = true; pct = 14; }
-      else { idx = (idx + 1) % TRACKS.length; pct = 18; }
-      elStatus.textContent = `Playing ${TRACKS[idx].title}`;
-      renderPanel();
-      const cardEl = document.querySelector(".rize-card");
-      if (cardEl) {
-        cardEl.classList.remove("is-swapping");
-        void cardEl.offsetWidth;
-        cardEl.classList.add("is-swapping");
+    btnPlay.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!playing || !audioUnlocked || audio.paused) {
+        startClip(playing ? idx : idx, true);
+      } else {
+        startClip((idx + 1) % TRACKS.length, true);
       }
     });
     btnQueue.addEventListener("click", () => {
       const open = elQueue.classList.toggle("open");
       btnQueue.setAttribute("aria-expanded", String(open));
-      elStatus.textContent = open ? "Showing queued tracks" : "Queue hidden";
     });
     btnFilter.addEventListener("click", () => {
       fIdx = (fIdx + 1) % FILTERS.length;
-      elStatus.textContent = `Filter: ${FILTERS[fIdx]}`;
+      applyAudioFilter();
       renderPanel();
     });
     btnVol.addEventListener("click", () => {
       vIdx = (vIdx + 1) % VOLS.length;
-      elStatus.textContent = `Volume: ${VOLS[vIdx]}%`;
+      audio.volume = targetVolume();
       renderPanel();
     });
     btnLoop.addEventListener("click", () => {
       loopOn = !loopOn;
-      elStatus.textContent = loopOn ? "Loop: On" : "Loop: Off";
       renderPanel();
     });
-    btnStop.addEventListener("click", () => {
-      playing = false;
+    btnStop.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopAudioSmooth();
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
-      elStatus.textContent = "Playback stopped and queue cleared";
       renderPanel();
     });
-    btnLeave.addEventListener("click", () => {
-      playing = false;
+    btnLeave.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopAudioSmooth();
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
-      elStatus.textContent = "Left the voice channel";
       renderPanel();
     });
 
+    // Smooth auto-mix tick: fades out at 9s and transitions cleanly to next song at 10.5s!
     setInterval(() => {
-      if (playing) {
-        pct = pct >= 96 ? 10 : pct + 1;
+      if (!playing) return;
+      if (audioUnlocked && !audio.paused) {
+        const elapsed = audio.currentTime;
+        pct = Math.min(100, Math.max(4, (elapsed / CLIP_SECONDS) * 100));
+        elFill.style.width = `${pct}%`;
+        if (elapsed >= CLIP_SECONDS - 1.4 && elapsed < CLIP_SECONDS) {
+          const rem = Math.max(0, (CLIP_SECONDS - elapsed) / 1.4);
+          audio.volume = targetVolume() * rem;
+        }
+        if (elapsed >= CLIP_SECONDS) {
+          startClip(loopOn ? idx : (idx + 1) % TRACKS.length, !loopOn);
+        }
+      } else {
+        pct = pct >= 96 ? 10 : pct + 1.5;
         elFill.style.width = `${pct}%`;
       }
-    }, 1500);
-    renderPanel();
+    }, 180);
+
+    // Try immediate autoplay on load; if browser blocks, unlock smoothly on first click/tap!
+    startClip(0, false);
+    const unlockOnce = () => {
+      if (!audioUnlocked && playing) {
+        startClip(idx, false);
+      }
+      document.removeEventListener("pointerdown", unlockOnce);
+    };
+    document.addEventListener("pointerdown", unlockOnce, { passive: true });
 
     // Real Slash Commands Explorer
     const COMMANDS = [
