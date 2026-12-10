@@ -1,33 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rize — Built for your server</title>
-  <meta name="description" content="Rize plays YouTube and Spotify in Discord voice channels, chats with your server, and handles moderation cleanly." />
+  <title>Rize — Built for your Discord server</title>
+  <meta name="description" content="Rize plays YouTube and Spotify in 48 kHz voice channels, chats naturally with your server, and handles moderation quietly." />
+  <meta name="theme-color" content="#3B6BFF" />
   <link rel="icon" type="image/png" href="assets/rize_discord_avatar.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060911;
-      --surface: #0D1017;
-      --surface-2: #121722;
-      --surface-3: #181F2E;
-      --border: #252E42;
-      --border-strong: #54607A;
-      --ink: #F8FAFC;
-      --ink-sec: #B8C2D6;
-      --ink-muted: #8E9BB5;
-      --accent: #3B6BFF;
-      --accent-hover: #2563EB;
-      --success: #22C55E;
-      --danger: #EF4444;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --primary: #3B6BFF;
+      --primary-dark: #2555E6;
+      --primary-light: #527DFF;
+      --bg-dark: #0D1017;
+      --bg-nav: #090C12;
+      --bg-elev: #151A24;
+      --bg-light: #FFFFFF;
+      --border-dark: #222938;
+      --ink-white: #FFFFFF;
+      --ink-light: #F3F4F6;
+      --ink-muted: #9CA3AF;
+      --ink-dark: #111827;
+      --ink-dark-sec: #374151;
+      --discord-bg: #313338;
+      --discord-embed: #2B2D31;
+      --discord-text: #DBDEE1;
+      --discord-muted: #949BA4;
+      --discord-blurple: #5865F2;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-press: cubic-bezier(0.2, 0, 0, 1);
     }
 
@@ -39,29 +42,28 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Montserrat", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      background-color: var(--bg-dark);
+      color: var(--ink-white);
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
+      background-color: var(--bg-dark);
+      color: var(--ink-white);
       overflow-x: clip;
     }
 
-    a, button, [role="tab"] {
+    a, button {
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
       font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     img {
@@ -71,7 +73,7 @@
     }
 
     .container {
-      width: min(1120px, 100% - 2rem);
+      width: min(1280px, 100% - 2.5rem);
       margin-inline: auto;
     }
 
@@ -80,35 +82,39 @@
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--accent);
+      background: var(--primary);
       color: #fff;
       padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-sm);
-      z-index: 200;
+      border-radius: 6px;
       font-weight: 600;
+      z-index: 300;
     }
     .skip-link:focus {
       left: 1rem;
       top: 1rem;
     }
 
-    /* Header */
+    /* 1. Top Navbar (Exact Welcomer 86px dark bar + interactive popover) */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(6, 9, 17, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      z-index: 120;
+      background: var(--bg-nav);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 1px 2px -1px rgba(0, 0, 0, 0.25);
     }
 
-    .nav-bar {
+    .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 68px;
-      gap: 1rem;
+      height: 82px;
+      gap: 1.5rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
     }
 
     .brand {
@@ -116,495 +122,710 @@
       align-items: center;
       gap: 0.65rem;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--ink-white);
+      font-size: 1.25rem;
       font-weight: 700;
-      font-size: 1.125rem;
       letter-spacing: -0.02em;
       min-height: 44px;
     }
 
     .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      list-style: none;
+      gap: 1.5rem;
+      position: relative;
     }
 
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 0.85rem;
-      color: var(--ink-sec);
-      text-decoration: none;
-      font-size: 0.9375rem;
+    .nav-link, .nav-trigger {
+      background: none;
+      border: none;
+      color: var(--ink-white);
+      font-size: 0.95rem;
       font-weight: 500;
-      border-radius: var(--radius-sm);
-      transition: color 150ms var(--ease-spring), background-color 150ms var(--ease-spring);
-    }
-
-    @media (hover: hover) {
-      .nav-links a:hover {
-        color: var(--ink);
-        background-color: var(--surface-2);
-      }
-    }
-
-    .nav-links a:active {
-      transform: scale(0.97);
-    }
-
-    /* Buttons with tactile press response */
-    .btn {
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
+      gap: 0.35rem;
       min-height: 44px;
-      padding: 0 1.25rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.9375rem;
+      padding: 0 0.25rem;
+      transition: color 150ms ease, transform 100ms var(--ease-press);
+    }
+
+    .nav-link.is-accent {
+      color: var(--primary);
       font-weight: 600;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 120ms var(--ease-press), background-color 160ms var(--ease-spring), border-color 160ms var(--ease-spring), color 160ms var(--ease-spring);
-      user-select: none;
-    }
-
-    .btn:active {
-      transform: scale(0.965);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
     }
 
     @media (hover: hover) {
-      .btn-primary:hover {
-        background: var(--accent-hover);
+      .nav-link:hover, .nav-trigger:hover {
+        color: #D1D5DB;
+      }
+      .nav-link.is-accent:hover {
+        color: var(--primary-light);
       }
     }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--ink);
-      border-color: var(--border-strong);
+    .nav-link:active, .nav-trigger:active {
+      transform: translateY(1px);
     }
 
-    @media (hover: hover) {
-      .btn-secondary:hover {
-        background: var(--surface-3);
-        border-color: var(--ink-muted);
-      }
+    .chevron {
+      width: 16px;
+      height: 16px;
+      transition: transform 180ms var(--ease-out);
     }
 
-    /* Hero */
-    .hero {
-      padding: clamp(3rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+    .nav-trigger[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: center;
+    /* Welcomer-style Two-Stage Popover Panel */
+    .popover-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: min(460px, 90vw);
+      background: var(--bg-nav);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 0.75rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
     }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 5.2vw, 4rem);
-      line-height: 1.04;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      color: var(--ink);
+    .popover-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
-    .hero h1 .dot {
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      margin-top: 1.25rem;
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      color: var(--ink-sec);
-      max-width: 46ch;
-    }
-
-    .hero-actions {
-      margin-top: 2rem;
+    .popover-item {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink-white);
+      transition: background-color 140ms ease, transform 100ms var(--ease-press);
     }
 
-    .hero-note {
-      margin-top: 1.25rem;
-      font-size: 0.875rem;
-      color: var(--ink-muted);
+    .popover-item:active {
+      transform: scale(0.985);
     }
 
-    .hero-note code {
-      font-family: "IBM Plex Mono", monospace;
-      color: var(--ink-sec);
-      background: var(--surface-2);
-      padding: 0.12rem 0.4rem;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-    }
-
-    /* Interactive Discord Music Panel Demo (Concentric radii: outer 22 = inner 12 + padding 10) */
-    .panel-shell {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
-    }
-
-    .panel-card {
-      background: #090C13;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.125rem;
-      display: grid;
-      grid-template-columns: 108px minmax(0, 1fr);
-      gap: 1.125rem;
-      align-items: center;
-    }
-
-    .panel-art {
-      width: 108px;
-      height: 108px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      overflow: hidden;
+    .popover-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background: #232A38;
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 240ms var(--ease-spring);
+      transition: background-color 140ms ease;
     }
 
-    .panel-art img {
+    @media (hover: hover) {
+      .popover-item:hover {
+        background: var(--bg-dark);
+      }
+      .popover-item:hover .popover-icon {
+        background: var(--primary);
+      }
+    }
+
+    .popover-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-white);
+    }
+
+    .popover-desc {
+      font-size: 0.82rem;
+      color: #D1D5DB;
+      margin-top: 2px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Buttons (Exact Welcomer 6px radius + tactile press) */
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.15rem;
+      min-height: 40px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25rem;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid transparent;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+      transition: background-color 140ms ease, transform 100ms var(--ease-press);
+      user-select: none;
+    }
+
+    @media (hover: hover) {
+      .cta-button:hover {
+        background: var(--primary-dark);
+      }
+    }
+
+    .cta-button:active {
+      transform: scale(0.965);
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 2.5rem;
+      min-height: 54px;
+      border-radius: 6px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+      transition: background-color 140ms ease, transform 100ms var(--ease-press);
+      user-select: none;
+    }
+
+    @media (hover: hover) {
+      .hero-btn-primary:hover {
+        background: var(--primary-dark);
+      }
+    }
+
+    .hero-btn-primary:active {
+      transform: scale(0.965);
+    }
+
+    .hero-link-sec {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.5rem;
+      color: var(--ink-white);
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 140ms ease, transform 100ms var(--ease-press);
+    }
+
+    @media (hover: hover) {
+      .hero-link-sec:hover {
+        color: #E5E7EB;
+      }
+    }
+
+    .hero-link-sec:active {
+      transform: translateY(1px);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: var(--ink-white);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border-dark);
+      padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink-white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* 2. Hero Band (Exact Welcomer 2-col dark band + gradient Montserrat 900 H1) */
+    .hero-band {
+      background: var(--bg-dark);
+      padding: clamp(3.5rem, 8vw, 7.5rem) 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: clamp(2.5rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.04;
+      padding-bottom: 4px;
+      background: linear-gradient(to bottom right, #3B6BFF, #7DD3FC);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      line-height: 1.75rem;
+      font-weight: 400;
+      color: #F3F4F6;
+      max-width: 44ch;
+    }
+
+    .hero-subtitle b {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .hero-buttons {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Authentic Discord Cozy Message Mockup */
+    .discord-window {
+      background: var(--discord-bg);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+      text-align: left;
+    }
+
+    .discord-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .discord-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 90ms ease;
+    }
+
+    .discord-avatar:active {
+      transform: translateY(1px);
+    }
+
+    .discord-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .discord-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .discord-user {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.375rem;
+    }
+
+    .bot-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--discord-blurple);
+      color: #FFFFFF;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 0.9375rem;
+      height: 15px;
+      padding: 0 0.3rem;
+      border-radius: 3px;
+    }
+
+    .discord-time {
+      font-size: 0.75rem;
+      color: var(--discord-muted);
+    }
+
+    .discord-text {
+      margin-top: 0.25rem;
+      font-size: 0.9375rem;
+      color: var(--discord-text);
+      line-height: 1.4;
+    }
+
+    /* Live Interactive Rize Music Panel Card inside Discord Message */
+    .rize-card {
+      margin-top: 0.65rem;
+      background: #0D1017;
+      border: 1px solid #54607A;
+      border-radius: 10px;
+      padding: 0.95rem;
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr);
+      gap: 0.95rem;
+      align-items: center;
+    }
+
+    .rize-art {
+      width: 86px;
+      height: 86px;
+      border-radius: 8px;
+      border: 1px solid #333C52;
+      overflow: hidden;
+      background: #151A24;
+    }
+
+    .rize-art img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .panel-info {
+    .rize-info {
       min-width: 0;
     }
 
-    .panel-title {
-      font-size: 1.25rem;
+    .rize-track {
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
+      color: #F8FAFC;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .panel-artist {
-      margin-top: 0.2rem;
-      font-size: 0.9375rem;
-      color: var(--ink-sec);
+    .rize-artist {
+      font-size: 0.84rem;
+      color: #B8C2D6;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .panel-progress {
-      margin-top: 0.85rem;
-      height: 5px;
-      background: var(--border-strong);
-      border-radius: 3px;
+    .rize-bar {
+      margin-top: 0.65rem;
+      height: 4px;
+      background: #54607A;
+      border-radius: 2px;
       overflow: hidden;
-      opacity: 1;
-      transition: opacity 200ms var(--ease-spring);
+      transition: opacity 180ms ease;
     }
 
-    .panel-progress.is-hidden {
+    .rize-bar.hidden {
       opacity: 0;
       height: 0;
       margin-top: 0;
     }
 
-    .panel-progress-fill {
+    .rize-bar-fill {
       height: 100%;
-      width: 28%;
-      background: var(--accent);
-      border-radius: 3px;
-      transition: width 320ms var(--ease-spring);
+      width: 30%;
+      background: var(--primary);
+      transition: width 300ms var(--ease-out);
     }
 
-    .panel-meta {
-      margin-top: 0.65rem;
-      font-size: 0.875rem;
-      color: var(--ink-sec);
+    .rize-meta {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: #B8C2D6;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Interactive Control Deck (Exact match to Rize Discord Bot buttons!) */
-    .panel-controls {
-      margin-top: 10px;
+    /* Authentic Discord Interactive Buttons */
+    .d-rows {
+      margin-top: 0.6rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .ctrl-row {
+    .d-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .d-btn {
-      min-height: 44px;
-      padding: 0 1rem;
-      border-radius: var(--radius-sm);
-      font-size: 0.875rem;
+      min-height: 36px;
+      padding: 4px 14px;
+      border-radius: 4px;
+      border: none;
+      font-size: 0.8125rem;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      transition: transform 110ms var(--ease-press), background-color 150ms var(--ease-spring), border-color 150ms var(--ease-spring);
-      flex: 1 1 auto;
+      background: #4E5058;
+      color: #FFFFFF;
+      transition: background-color 120ms ease, transform 90ms var(--ease-press);
     }
 
     .d-btn:active {
-      transform: scale(0.95);
+      transform: translateY(1px) scale(0.97);
     }
 
     @media (hover: hover) {
       .d-btn:hover {
-        background: var(--surface-3);
-        border-color: var(--border-strong);
+        background: #6D6F78;
       }
     }
 
-    .d-btn.is-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+    .d-btn.primary {
+      background: var(--discord-blurple);
     }
-
     @media (hover: hover) {
-      .d-btn.is-primary:hover {
-        background: var(--accent-hover);
-      }
+      .d-btn.primary:hover { background: #4752C4; }
     }
 
-    .d-btn.is-active {
-      background: #15803D;
-      border-color: #22C55E;
-      color: #FFFFFF;
+    .d-btn.success {
+      background: #248046;
     }
 
-    .d-btn.is-danger {
-      background: #991B1B;
-      border-color: #EF4444;
-      color: #FFFFFF;
+    .d-btn.danger {
+      background: #DA373C;
     }
-
     @media (hover: hover) {
-      .d-btn.is-danger:hover {
-        background: #B91C1C;
-      }
+      .d-btn.danger:hover { background: #A12828; }
     }
 
-    .panel-toast {
-      margin-top: 10px;
-      min-height: 22px;
-      padding: 0 4px;
-      font-size: 0.8125rem;
-      color: var(--ink-sec);
+    .d-status {
+      margin-top: 0.55rem;
+      font-size: 0.76rem;
+      color: var(--discord-muted);
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .queue-drawer {
-      margin-top: 8px;
-      background: #090C13;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
+    .d-queue {
+      margin-top: 0.5rem;
+      background: var(--discord-embed);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.6rem 0.75rem;
       display: none;
+      font-size: 0.8rem;
+      color: var(--discord-text);
     }
-
-    .queue-drawer.open {
-      display: block;
-    }
-
-    .queue-item {
+    .d-queue.open { display: block; }
+    .d-queue-row {
       display: flex;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.35rem 0;
-      font-size: 0.84rem;
-      color: var(--ink-sec);
-      border-bottom: 1px solid rgba(37, 46, 66, 0.6);
+      padding: 3px 0;
     }
 
-    .queue-item:last-child {
-      border-bottom: none;
+    /* 3. Pure White Showcase Band (Signature Welcomer contrast shift!) */
+    .white-band {
+      background: var(--bg-light);
+      color: var(--ink-dark);
+      padding: clamp(3.5rem, 6vw, 5.5rem) 0;
     }
 
-    /* Sections */
-    section {
-      padding: clamp(3rem, 6vw, 5.5rem) 0;
-      border-top: 1px solid var(--border);
+    .white-intro {
+      text-align: center;
+      max-width: 48rem;
+      margin: 0 auto clamp(2.5rem, 5vw, 4rem);
     }
 
-    .section-head {
-      max-width: 58ch;
-      margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    .white-intro h2 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink-dark);
     }
 
-    .section-head h2 {
-      font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
+    .white-intro p {
+      margin-top: 1rem;
+      font-size: 1.125rem;
+      color: var(--ink-dark-sec);
     }
 
-    .section-head p {
-      margin-top: 0.75rem;
-      color: var(--ink-sec);
-      font-size: 1.02rem;
-    }
-
-    /* Varied Feature Rhythm (Asymmetric flagship + 2-column split) */
-    .flagship-feature {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    .preview-row {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: clamp(1.5rem, 3vw, 2.5rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
       align-items: center;
-      margin-bottom: 1.25rem;
+      padding: clamp(1.5rem, 3vw, 2.5rem) 0;
     }
 
-    .flagship-feature h3 {
-      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+    .preview-row + .preview-row {
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .preview-copy h3 {
+      font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--ink-dark);
+    }
+
+    .preview-copy p {
+      margin-top: 0.85rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-dark-sec);
+    }
+
+    .discord-embed-card {
+      margin-top: 0.45rem;
+      background: var(--discord-embed);
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.875rem;
+      color: var(--discord-text);
+    }
+
+    .discord-embed-title {
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 0.3rem;
     }
 
-    .flagship-feature p {
-      margin-top: 0.75rem;
-      color: var(--ink-sec);
+    .discord-inline-code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #1E1F22;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.85em;
     }
 
-    .spec-list {
-      list-style: none;
+    /* 4. Full-Bleed Royal Blue Feature Grid (Exact Welcomer #features band!) */
+    .blue-band {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: clamp(3.5rem, 6vw, 4.75rem) 0;
+    }
+
+    .blue-head {
+      margin-bottom: 2rem;
+    }
+
+    .blue-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .feature-grid {
       display: grid;
-      gap: 0.75rem;
-    }
-
-    .spec-list li {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      font-size: 0.92rem;
-    }
-
-    .spec-key {
-      color: var(--ink-sec);
-    }
-
-    .spec-val {
-      color: var(--ink);
-      font-weight: 600;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.85rem;
-      text-align: right;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .feature-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.35rem, 2.5vw, 2rem);
-    }
-
-    .feature-block h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .feature-block p {
-      margin-top: 0.65rem;
-      color: var(--ink-sec);
-      font-size: 0.96rem;
-    }
-
-    .feature-points {
-      margin-top: 1.15rem;
-      list-style: none;
-      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.5rem;
-      font-size: 0.92rem;
-      color: var(--ink-sec);
     }
 
-    .feature-points li {
-      padding-left: 1rem;
-      position: relative;
+    .feature-tile {
+      padding: 1.15rem;
+      border-radius: 8px;
+      transition: background-color 140ms ease, transform 100ms var(--ease-press);
     }
 
-    .feature-points li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.62rem;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
+    @media (hover: hover) {
+      .feature-tile:hover {
+        background: var(--primary-light);
+      }
     }
 
-    /* Interactive Command Explorer */
+    .feature-tile:active {
+      transform: scale(0.985);
+    }
+
+    .feature-tile h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.75rem;
+      color: #FFFFFF;
+    }
+
+    .feature-tile p {
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* 5. Commands Explorer + Pre-Footer CTA Band (Dark #0D1017) */
+    .dark-band {
+      background: var(--bg-dark);
+      padding: clamp(3.5rem, 6vw, 5rem) 0;
+    }
+
+    .cmd-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cmd-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .cmd-header p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-top: 0.35rem;
+    }
+
     .cmd-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1.25rem;
     }
 
     .tab-btn {
-      min-height: 44px;
+      min-height: 40px;
       padding: 0 1rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-sec);
-      font-size: 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elev);
+      color: #D1D5DB;
+      font-size: 0.875rem;
       font-weight: 600;
-      transition: transform 110ms var(--ease-press), background-color 150ms var(--ease-spring), color 150ms var(--ease-spring), border-color 150ms var(--ease-spring);
+      transition: background-color 140ms ease, color 140ms ease, transform 90ms var(--ease-press);
     }
 
     .tab-btn:active {
@@ -612,35 +833,35 @@
     }
 
     .tab-btn[aria-selected="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--primary);
+      border-color: var(--primary);
       color: #FFFFFF;
     }
 
     .cmd-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 0.85rem;
+      gap: 0.75rem;
     }
 
     .cmd-card {
       text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
-      min-height: 88px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 86px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.45rem;
-      transition: transform 120ms var(--ease-press), border-color 160ms var(--ease-spring), background-color 160ms var(--ease-spring);
+      gap: 0.4rem;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms var(--ease-press);
     }
 
     @media (hover: hover) {
       .cmd-card:hover {
-        border-color: var(--border-strong);
-        background: var(--surface-2);
+        background: #1C2332;
+        border-color: #3B4761;
       }
     }
 
@@ -650,393 +871,529 @@
 
     .cmd-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 0.5rem;
     }
 
     .cmd-name {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--ink);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFFFFF;
     }
 
     .cmd-copy {
       font-size: 0.75rem;
-      color: var(--ink-muted);
       font-weight: 600;
+      color: var(--primary-light);
     }
 
     .cmd-desc {
-      font-size: 0.875rem;
-      color: var(--ink-sec);
-    }
-
-    /* Setup Section (2 honest steps) */
-    .setup-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-
-    .setup-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.6rem;
-    }
-
-    .step-num {
-      font-family: "IBM Plex Mono", monospace;
       font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 500;
+      color: #D1D5DB;
     }
 
-    .setup-step h3 {
-      margin-top: 0.45rem;
-      font-size: 1.2rem;
+    /* Pre-Footer CTA (Exact Welcomer centered 2-line split!) */
+    .cta-band {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
+      padding: clamp(3.5rem, 6vw, 5rem) 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
     }
 
-    .setup-step p {
-      margin-top: 0.5rem;
-      color: var(--ink-sec);
-      font-size: 0.94rem;
+    .cta-box h2 .accent-line {
+      display: block;
+      color: var(--primary);
+      margin-top: 0.25rem;
     }
 
-    .cta-bar {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 3vw, 2.25rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .cta-bar h3 {
-      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .cta-bar p {
-      margin-top: 0.3rem;
-      color: var(--ink-sec);
-      font-size: 0.95rem;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      font-size: 0.875rem;
+    .cta-box p {
+      margin-top: 1rem;
+      font-size: 1.05rem;
       color: var(--ink-muted);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
+    .cta-box .cta-button {
+      margin-top: 1.75rem;
+      padding: 0.7rem 2rem;
+      min-height: 46px;
+      font-size: 0.95rem;
     }
 
-    .footer-links a {
-      color: var(--ink-sec);
+    /* 6. Minimal Single-Row Footer (Exact Welcomer footer) */
+    footer {
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
+      padding: 2rem 0;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+
+    .footer-row a {
+      color: #D1D5DB;
       text-decoration: none;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
+      transition: color 140ms ease;
     }
 
     @media (hover: hover) {
-      .footer-links a:hover {
-        color: var(--ink);
+      .footer-row a:hover {
+        color: #FFFFFF;
       }
     }
 
-    /* Scroll reveal (compositor-only: transform + opacity) */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 420ms var(--ease-spring), transform 420ms var(--ease-spring);
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .preview-row {
+        grid-template-columns: 1fr;
+      }
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
+
+    @media (max-width: 768px) {
+      .nav-menu,
+      .nav-right {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .rize-card {
+        grid-template-columns: 68px minmax(0, 1fr);
+        padding: 0.75rem;
+      }
+      .rize-art {
+        width: 68px;
+        height: 68px;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+      }
+      .hero-link-sec {
+        justify-content: center;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-
-    /* Tablet & Mobile Responsive Reflow */
-    @media (max-width: 920px) {
-      .hero-grid,
-      .flagship-feature,
-      .two-col,
-      .setup-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .nav-links {
-        display: none;
-      }
-      .panel-card {
-        grid-template-columns: 76px minmax(0, 1fr);
-        padding: 0.9rem;
-        gap: 0.85rem;
-      }
-      .panel-art {
-        width: 76px;
-        height: 76px;
-      }
-      .panel-title {
-        font-size: 1.05rem;
-      }
-      .spec-list li {
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-      .spec-val {
-        text-align: left;
-      }
-      .hero-actions .btn {
-        width: 100%;
-      }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- 1. Navbar -->
   <header>
-    <div class="container nav-bar">
-      <a class="brand" href="#">
-        <img src="assets/rize_discord_avatar.png" alt="Rize logo" width="32" height="32" />
-        <span>Rize</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#commands">Commands</a></li>
-          <li><a href="#setup">Setup</a></li>
-        </ul>
-      </nav>
+    <div class="container nav-wrap">
+      <div class="nav-left">
+        <a class="brand" href="#">
+          <img src="assets/rize_discord_avatar.png" alt="Rize logo" width="34" height="34" />
+          <span>Rize</span>
+        </a>
+
+        <div class="nav-menu">
+          <button type="button" class="nav-trigger" id="help-trigger" aria-expanded="false" aria-controls="help-popover">
+            <span>Resources</span>
+            <svg class="chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <div class="popover-panel" id="help-popover" role="region" aria-label="Resources menu">
+            <a class="popover-item" href="#showcase">
+              <span class="popover-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </span>
+              <span>
+                <div class="popover-title">Voice Music &amp; Playlists</div>
+                <div class="popover-desc">48 kHz Opus audio for YouTube, Mixes, and Spotify links.</div>
+              </span>
+            </a>
+            <a class="popover-item" href="#features">
+              <span class="popover-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </span>
+              <span>
+                <div class="popover-title">All Features</div>
+                <div class="popover-desc">Explore music controls, chat, Roast Mode, and Auto-Mod.</div>
+              </span>
+            </a>
+            <a class="popover-item" href="#commands">
+              <span class="popover-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span>
+                <div class="popover-title">Slash Commands</div>
+                <div class="popover-desc">Browse and copy every native Discord slash command.</div>
+              </span>
+            </a>
+            <a class="popover-item" href="https://ns-insano.github.io/rize-legal/terms.html" target="_blank" rel="noopener noreferrer">
+              <span class="popover-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </span>
+              <span>
+                <div class="popover-title">Terms &amp; Privacy</div>
+                <div class="popover-desc">Read Rize's Terms of Service and Privacy Policy.</div>
+              </span>
+            </a>
+          </div>
+
+          <a class="nav-link is-accent" href="#commands">Commands</a>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <a
+          class="cta-button"
+          href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Invite Rize</a>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#showcase">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#commands">Commands</a>
       <a
-        class="btn btn-primary"
+        class="cta-button"
+        style="margin-top: 0.75rem; width: 100%;"
         href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
         target="_blank"
         rel="noopener noreferrer"
-      >Add to Discord</a>
+      >Invite Rize</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero + Live Interactive Music Panel Demo -->
-    <section class="hero" style="border-top: none;">
+    <!-- 2. Dark Hero Band -->
+    <section class="hero-band">
       <div class="container hero-grid">
         <div>
-          <h1>Built for<br />your server<span class="dot">.</span></h1>
-          <p class="hero-sub">
-            Plays YouTube, YouTube Mixes, and Spotify playlists in voice channels, chats naturally with your members, and keeps moderation quiet.
+          <h1 class="hero-title">Built for<br />your Discord<br />server.</h1>
+          <p class="hero-subtitle">
+            <b>48 kHz Fullband voice music</b> for YouTube, Mixes, and Spotify playlists, paired with natural server chat, Roast Mode, and quiet moderation.
           </p>
-          <div class="hero-actions">
+          <div class="hero-buttons">
             <a
-              class="btn btn-primary"
+              class="hero-btn-primary"
               href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
               target="_blank"
               rel="noopener noreferrer"
-            >Add Rize to Discord</a>
-            <a class="btn btn-secondary" href="#commands">Browse commands</a>
+            >Invite Rize</a>
+            <a class="hero-link-sec" href="#features">Features</a>
           </div>
-          <p class="hero-note">
-            No dashboard required. Authorize once and type <code>/panel</code> or <code>/play</code>.
-          </p>
         </div>
 
-        <!-- Interactive Live Panel Demo -->
-        <div class="panel-shell" aria-label="Interactive Rize music panel preview">
-          <div class="panel-card">
-            <div class="panel-art">
-              <img id="demo-art" src="assets/rize_discord_avatar.png" alt="Track artwork" width="108" height="108" />
-            </div>
-            <div class="panel-info">
-              <div class="panel-title" id="demo-title">Qaafirana</div>
-              <div class="panel-artist" id="demo-artist">Arijit Singh &amp; Nikhita Gandhi</div>
-              <div class="panel-progress" id="demo-progress">
-                <div class="panel-progress-fill" id="demo-progress-fill"></div>
+        <!-- Authentic Discord Message + Live Interactive Music Panel -->
+        <div class="discord-window" aria-label="Live Discord Rize music panel preview">
+          <div class="discord-msg">
+            <img class="discord-avatar" src="assets/rize_discord_avatar.png" alt="Rize bot avatar" width="40" height="40" />
+            <div class="discord-body">
+              <div class="discord-header">
+                <span class="discord-user">Rize</span>
+                <span class="bot-tag">APP</span>
+                <span class="discord-time">Today at 22:15</span>
               </div>
-              <div class="panel-meta" id="demo-meta">5:42  ·  INSANO!</div>
-            </div>
-          </div>
 
-          <div class="panel-controls">
-            <div class="ctrl-row">
-              <button type="button" class="d-btn is-primary" id="btn-play">Play</button>
-              <button type="button" class="d-btn" id="btn-queue" aria-expanded="false">Queue</button>
-              <button type="button" class="d-btn" id="btn-filter">Filter</button>
-              <button type="button" class="d-btn" id="btn-leave">Leave</button>
-            </div>
-            <div class="ctrl-row">
-              <button type="button" class="d-btn" id="btn-vol">Vol 100%</button>
-              <button type="button" class="d-btn" id="btn-loop" aria-pressed="false">Loop</button>
-              <button type="button" class="d-btn is-danger" id="btn-stop">Stop</button>
-            </div>
-          </div>
+              <div class="rize-card">
+                <div class="rize-art">
+                  <img src="assets/rize_discord_avatar.png" alt="Now playing artwork" width="86" height="86" />
+                </div>
+                <div class="rize-info">
+                  <div class="rize-track" id="demo-title">Qaafirana</div>
+                  <div class="rize-artist" id="demo-artist">Arijit Singh &amp; Nikhita Gandhi</div>
+                  <div class="rize-bar" id="demo-bar">
+                    <div class="rize-bar-fill" id="demo-fill"></div>
+                  </div>
+                  <div class="rize-meta" id="demo-meta">5:42  ·  INSANO!</div>
+                </div>
+              </div>
 
-          <div class="queue-drawer" id="demo-queue" aria-label="Upcoming tracks"></div>
+              <div class="d-rows">
+                <div class="d-row">
+                  <button type="button" class="d-btn primary" id="btn-play">Play</button>
+                  <button type="button" class="d-btn" id="btn-queue" aria-expanded="false">Queue</button>
+                  <button type="button" class="d-btn" id="btn-filter">Filter</button>
+                  <button type="button" class="d-btn" id="btn-leave">Leave</button>
+                </div>
+                <div class="d-row">
+                  <button type="button" class="d-btn" id="btn-vol">Vol 100%</button>
+                  <button type="button" class="d-btn" id="btn-loop" aria-pressed="false">Loop</button>
+                  <button type="button" class="d-btn danger" id="btn-stop">Stop</button>
+                </div>
+              </div>
 
-          <div class="panel-toast" role="status" aria-live="polite">
-            <span id="demo-status">Interactive preview — click any button above</span>
-            <span id="demo-filter-tag">Original HD</span>
+              <div class="d-queue" id="demo-queue"></div>
+
+              <div class="d-status" role="status" aria-live="polite">
+                <span id="demo-status">Click any button to test Rize's live panel</span>
+                <span id="demo-filter-tag">Original HD</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features -->
-    <section id="features">
+    <!-- 3. Pure White Showcase Band (Exact Welcomer high-contrast light band!) -->
+    <section class="white-band" id="showcase">
       <div class="container">
-        <div class="section-head reveal">
-          <h2>What Rize handles in your server</h2>
-          <p>Music, live conversation, and basic moderation in one fast Discord bot without cluttered embeds or paywalls.</p>
+        <div class="white-intro">
+          <h2>Elevate Your Server Experience</h2>
+          <p>Everything your voice channels and text chats need — permanent music controls, real conversation, and automatic protection without bloated dashboards.</p>
         </div>
 
-        <div class="flagship-feature reveal">
+        <div class="preview-row">
+          <div class="preview-copy">
+            <h3>Instant YouTube, Mix &amp; Spotify Playback</h3>
+            <p>
+              Drop any YouTube video, YouTube Mix, Spotify track, album, or playlist directly into your music channel. Rize starts track one immediately, queues the rest, caps volume at 100% so audio never clips, and resumes at the exact second after reconnects.
+            </p>
+          </div>
+          <div class="discord-window">
+            <div class="discord-msg">
+              <img class="discord-avatar" src="assets/rize_discord_avatar.png" alt="Rize avatar" width="40" height="40" />
+              <div class="discord-body">
+                <div class="discord-header">
+                  <span class="discord-user">Rize</span>
+                  <span class="bot-tag">APP</span>
+                  <span class="discord-time">Today at 22:18</span>
+                </div>
+                <div class="discord-embed-card">
+                  <div class="discord-embed-title">Queued Playlist — Today's Top Hits</div>
+                  <div>Playing <b>Babydoll — Jamie Miller</b> in <span class="discord-inline-code">Sweat Zone</span> (+34 tracks queued · 48 kHz Fullband Opus).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <div class="preview-copy">
+            <h3>Natural Chat, Roast Mode &amp; Quiet Auto-Mod</h3>
+            <p>
+              Talk to Rize in DMs, mentions, or dedicated channels with multi-turn memory and live web search. Flip on <span style="font-weight:700;">/roastmode</span> for quick comebacks, while Auto-Mod quietly blocks spam bursts, invite links, and mass mentions.
+            </p>
+          </div>
+          <div class="discord-window">
+            <div class="discord-msg">
+              <img class="discord-avatar" src="assets/rize_discord_avatar.png" alt="Rize avatar" width="40" height="40" />
+              <div class="discord-body">
+                <div class="discord-header">
+                  <span class="discord-user">Rize</span>
+                  <span class="bot-tag">APP</span>
+                  <span class="discord-time">Today at 22:21</span>
+                </div>
+                <div class="discord-text">
+                  <span class="discord-inline-code">/roastmode</span> is active. Mention Rize in chat or drop a command whenever your call needs a comeback.
+                </div>
+                <div class="discord-embed-card">
+                  <div class="discord-embed-title">Rize Auto-Mod Active</div>
+                  <div>Anti-spam burst filter, unauthorized invite blocker, and mass-mention shield enabled for this server.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Full-Bleed Royal Blue Feature Grid (Exact Welcomer #features band!) -->
+    <section class="blue-band" id="features">
+      <div class="container">
+        <div class="blue-head">
+          <h2>Everything Built Into Rize</h2>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-tile">
+            <h3>48 kHz Voice Audio</h3>
+            <p>Fullband 20 kHz Opus music tuning with automatic bitrate scaling and zero distortion above 100%.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Spotify &amp; YouTube Mixes</h3>
+            <p>Paste Spotify playlists, albums, mobile short links, or YouTube Mixes and Rize queues every track.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Permanent Music Panel</h3>
+            <p>Pin one clean interactive player card in your text channel with Play, Queue, Filter, Volume, Loop, and Stop.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Live Audio Filters</h3>
+            <p>Switch cleanly between Original HD, Bass Boost, Slowed + Reverb, Nightcore, and 8D Spatial.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Exact-Second Resume</h3>
+            <p>Remembers your exact track timestamp across brief disconnects, empty-VC pauses, and restarts.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Smart VC Follow</h3>
+            <p>Follows you across voice channels, stays active while friends listen, and leaves cleanly when empty.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Multi-Turn Server Chat</h3>
+            <p>Natural conversation in DMs, mentions, and dedicated AI channels with rolling context memory.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Roast Mode</h3>
+            <p>Toggle sharp, witty banter per channel or DM with /roastmode or target a friend with /roast.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Voice Speech in VC</h3>
+            <p>Speak directly inside voice calls using /say or ask spoken questions with /vcchat.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Auto-Moderation</h3>
+            <p>Blocks burst spam, mass mentions, and unauthorized Discord invite links automatically.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Reaction Roles</h3>
+            <p>Let members pick their own server roles with one click via /roles_panel.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Instant Server Setup</h3>
+            <p>Create organized channels, moderation tools, and music panels in seconds with /setup_server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Slash Commands Band -->
+    <section class="dark-band" id="commands">
+      <div class="container">
+        <div class="cmd-header">
           <div>
-            <h3>48 kHz voice music that stays clean</h3>
-            <p>
-              Paste a YouTube link, a YouTube Mix, or a Spotify track, album, or playlist directly into your music channel. Rize starts track one immediately, queues the rest, and keeps audio capped at 100% so it never clips.
-            </p>
+            <h2>Slash Commands</h2>
+            <p>Click any command to copy it straight to your clipboard.</p>
           </div>
-          <ul class="spec-list">
-            <li><span class="spec-key">Audio stream</span><span class="spec-val">48 kHz Fullband Opus</span></li>
-            <li><span class="spec-key">Sources</span><span class="spec-val">YouTube · Mixes · Spotify</span></li>
-            <li><span class="spec-key">Audio filters</span><span class="spec-val">Original · Bass · Slowed · 8D</span></li>
-            <li><span class="spec-key">Reconnect &amp; resume</span><span class="spec-val">Exact-second seek (-ss)</span></li>
-          </ul>
+          <div class="cmd-tabs" role="tablist" aria-label="Filter commands">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="music">Music</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="chat">Chat &amp; Voice</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mod">Moderation</button>
+          </div>
         </div>
-
-        <div class="two-col">
-          <article class="feature-block reveal">
-            <h3>Natural chat and Roast Mode</h3>
-            <p>
-              Mention Rize in any channel, enable a dedicated chat channel with <code>/aichannel</code>, or talk in DMs. Turn on <code>/roastmode</code> when your voice call wants sharp comebacks.
-            </p>
-            <ul class="feature-points">
-              <li>Remembers recent turns in each channel and DM</li>
-              <li>Live web search for weather, news, and match scores</li>
-              <li>Toggleable Roast Mode via <code>/roastmode</code> or chat</li>
-              <li>Live voice speech in VC with <code>/say</code> and <code>/vcchat</code></li>
-            </ul>
-          </article>
-
-          <article class="feature-block reveal">
-            <h3>Quiet server moderation</h3>
-            <p>
-              Built-in protection that catches spam bursts, mass mentions, and unauthorized Discord invite links automatically while letting staff stay in control.
-            </p>
-            <ul class="feature-points">
-              <li>Anti-spam, anti-invite, and mass-mention Auto-Mod</li>
-              <li>Quick <code>/warn</code>, <code>/mute</code>, and <code>/clear</code> moderation commands</li>
-              <li>Self-assignable role buttons via <code>/roles_panel</code></li>
-              <li>One-command channel setup with <code>/setup_server</code></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Commands Explorer -->
-    <section id="commands">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Slash commands</h2>
-          <p>Every command works natively in Discord. Click any command card to copy it.</p>
-        </div>
-
-        <div class="cmd-tabs" role="tablist" aria-label="Command categories">
-          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="music">Music</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="chat">Chat &amp; Voice</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mod">Moderation</button>
-        </div>
-
         <div class="cmd-grid" id="cmd-grid"></div>
       </div>
     </section>
 
-    <!-- 2-Step Setup -->
-    <section id="setup">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Up and running in two steps</h2>
-          <p>No external web dashboard to configure.</p>
-        </div>
-
-        <div class="setup-grid">
-          <div class="setup-step reveal">
-            <div class="step-num">01</div>
-            <h3>Add Rize to your server</h3>
-            <p>Click Add to Discord, choose your server, and approve the voice, text, and moderation permissions.</p>
-          </div>
-          <div class="setup-step reveal">
-            <div class="step-num">02</div>
-            <h3>Open the player with /panel</h3>
-            <p>Join a voice channel and run <code>/panel</code> in your music text channel. Paste any YouTube or Spotify link to play.</p>
-          </div>
-        </div>
-
-        <div class="cta-bar reveal">
-          <div>
-            <h3>Ready to add Rize?</h3>
-            <p>Free to invite. Works on desktop and mobile Discord.</p>
-          </div>
-          <a
-            class="btn btn-primary"
-            href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Add Rize to Discord</a>
-        </div>
+    <!-- 6. Pre-Footer CTA Band (Exact Welcomer 2-line split!) -->
+    <section class="cta-band">
+      <div class="container cta-box">
+        <h2>
+          Ready to get started?
+          <span class="accent-line">Invite Rize today, it's free.</span>
+        </h2>
+        <p>Add Rize to your Discord server in seconds, join a voice channel, and run /panel or /play.</p>
+        <a
+          class="cta-button"
+          href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Invite Rize</a>
       </div>
     </section>
   </main>
 
+  <!-- 7. Minimal Single-Row Footer -->
   <footer>
-    <div class="container footer-inner">
-      <span>Rize Discord Bot · Built by Insano</span>
-      <div class="footer-links">
-        <a
-          href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Invite Bot</a>
-        <a href="https://ns-insano.github.io/rize-legal/terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>
-        <a href="https://ns-insano.github.io/rize-legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-      </div>
+    <div class="container footer-row">
+      <span class="footer-brand">Rize</span>
+      <a
+        href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Invite</a>
+      <a href="https://ns-insano.github.io/rize-legal/terms.html" target="_blank" rel="noopener noreferrer">Terms</a>
+      <a href="https://ns-insano.github.io/rize-legal/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a>
     </div>
   </footer>
 
   <script>
-    // 1. Live Interactive Music Panel Demo
+    // Navbar Popover (Welcomer HeadlessUI-style click toggle + Escape/outside close)
+    const helpBtn = document.getElementById("help-trigger");
+    const helpPop = document.getElementById("help-popover");
+    helpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = helpPop.classList.toggle("open");
+      helpBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!helpPop.contains(e.target) && e.target !== helpBtn) {
+        helpPop.classList.remove("open");
+        helpBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        helpPop.classList.remove("open");
+        helpBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    helpPop.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      helpPop.classList.remove("open");
+      helpBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    // Mobile Drawer
+    const mobBtn = document.getElementById("mobile-toggle");
+    const mobDrawer = document.getElementById("mobile-drawer");
+    mobBtn.addEventListener("click", () => {
+      const open = mobDrawer.classList.toggle("open");
+      mobBtn.setAttribute("aria-expanded", String(open));
+    });
+    mobDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      mobDrawer.classList.remove("open");
+      mobBtn.setAttribute("aria-expanded", "false");
+    }));
+
+    // Live Interactive Rize Music Panel Demo
     const TRACKS = [
       { title: "Qaafirana", artist: "Arijit Singh & Nikhita Gandhi", dur: "5:42", req: "INSANO!" },
       { title: "Jaan Ban Gaye", artist: "Mithoon · Vishal Mishra", dur: "3:44", req: "INSANO!" },
@@ -1046,20 +1403,14 @@
     const FILTERS = ["Original HD", "Bass Boost", "Slowed + Reverb", "Nightcore", "8D Spatial"];
     const VOLS = [100, 75, 50, 25];
 
-    let trackIdx = 0;
-    let isPlaying = true;
-    let filterIdx = 0;
-    let volIdx = 0;
-    let loopOn = false;
-    let progressPct = 28;
-
+    let idx = 0, playing = true, fIdx = 0, vIdx = 0, loopOn = false, pct = 30;
     const elTitle = document.getElementById("demo-title");
     const elArtist = document.getElementById("demo-artist");
     const elMeta = document.getElementById("demo-meta");
-    const elProgress = document.getElementById("demo-progress");
-    const elFill = document.getElementById("demo-progress-fill");
+    const elBar = document.getElementById("demo-bar");
+    const elFill = document.getElementById("demo-fill");
     const elStatus = document.getElementById("demo-status");
-    const elFilterTag = document.getElementById("demo-filter-tag");
+    const elFTag = document.getElementById("demo-filter-tag");
     const elQueue = document.getElementById("demo-queue");
 
     const btnPlay = document.getElementById("btn-play");
@@ -1071,123 +1422,110 @@
     const btnStop = document.getElementById("btn-stop");
 
     function renderPanel() {
-      if (!isPlaying) {
+      if (!playing) {
         elTitle.textContent = "No track playing";
         elArtist.textContent = "Paste a link or press Play";
         elMeta.textContent = "";
-        elProgress.classList.add("is-hidden");
+        elBar.classList.add("hidden");
       } else {
-        const t = TRACKS[trackIdx];
+        const t = TRACKS[idx];
         elTitle.textContent = t.title;
         elArtist.textContent = t.artist;
         elMeta.textContent = `${t.dur}  ·  ${t.req}`;
-        elProgress.classList.remove("is-hidden");
-        elFill.style.width = `${progressPct}%`;
+        elBar.classList.remove("hidden");
+        elFill.style.width = `${pct}%`;
       }
-      elFilterTag.textContent = FILTERS[filterIdx];
-      btnFilter.textContent = filterIdx === 0 ? "Filter" : FILTERS[filterIdx];
-      btnVol.textContent = `Vol ${VOLS[volIdx]}%`;
+      elFTag.textContent = FILTERS[fIdx];
+      btnFilter.textContent = fIdx === 0 ? "Filter" : FILTERS[fIdx];
+      btnVol.textContent = `Vol ${VOLS[vIdx]}%`;
       btnLoop.textContent = loopOn ? "Loop: On" : "Loop";
-      btnLoop.classList.toggle("is-active", loopOn);
+      btnLoop.classList.toggle("success", loopOn);
       btnLoop.setAttribute("aria-pressed", String(loopOn));
 
       elQueue.innerHTML = TRACKS.map((t, i) => `
-        <div class="queue-item">
-          <span>${i === trackIdx && isPlaying ? "Playing" : i + 1 + "."} ${t.title} — ${t.artist}</span>
+        <div class="d-queue-row">
+          <span>${i === idx && playing ? "Now:" : i + 1 + "."} ${t.title} — ${t.artist}</span>
           <span>${t.dur}</span>
         </div>
       `).join("");
     }
 
     btnPlay.addEventListener("click", () => {
-      if (!isPlaying) {
-        isPlaying = true;
-        progressPct = 12;
-      } else {
-        trackIdx = (trackIdx + 1) % TRACKS.length;
-        progressPct = 16;
-      }
-      elStatus.textContent = `Playing ${TRACKS[trackIdx].title}`;
+      if (!playing) { playing = true; pct = 14; }
+      else { idx = (idx + 1) % TRACKS.length; pct = 18; }
+      elStatus.textContent = `Playing ${TRACKS[idx].title}`;
       renderPanel();
     });
-
     btnQueue.addEventListener("click", () => {
       const open = elQueue.classList.toggle("open");
       btnQueue.setAttribute("aria-expanded", String(open));
       elStatus.textContent = open ? "Showing queued tracks" : "Queue hidden";
     });
-
     btnFilter.addEventListener("click", () => {
-      filterIdx = (filterIdx + 1) % FILTERS.length;
-      elStatus.textContent = `Audio filter set to ${FILTERS[filterIdx]}`;
+      fIdx = (fIdx + 1) % FILTERS.length;
+      elStatus.textContent = `Filter: ${FILTERS[fIdx]}`;
       renderPanel();
     });
-
     btnVol.addEventListener("click", () => {
-      volIdx = (volIdx + 1) % VOLS.length;
-      elStatus.textContent = `Volume set to ${VOLS[volIdx]}%`;
+      vIdx = (vIdx + 1) % VOLS.length;
+      elStatus.textContent = `Volume: ${VOLS[vIdx]}%`;
       renderPanel();
     });
-
     btnLoop.addEventListener("click", () => {
       loopOn = !loopOn;
-      elStatus.textContent = loopOn ? "Loop enabled for current track" : "Loop disabled";
+      elStatus.textContent = loopOn ? "Loop: On" : "Loop: Off";
       renderPanel();
     });
-
     btnStop.addEventListener("click", () => {
-      isPlaying = false;
+      playing = false;
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
       elStatus.textContent = "Playback stopped and queue cleared";
       renderPanel();
     });
-
     btnLeave.addEventListener("click", () => {
-      isPlaying = false;
+      playing = false;
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
-      elStatus.textContent = "Disconnected from voice channel";
+      elStatus.textContent = "Left the voice channel";
       renderPanel();
     });
 
     setInterval(() => {
-      if (isPlaying) {
-        progressPct = progressPct >= 96 ? 8 : progressPct + 1;
-        elFill.style.width = `${progressPct}%`;
+      if (playing) {
+        pct = pct >= 96 ? 10 : pct + 1;
+        elFill.style.width = `${pct}%`;
       }
-    }, 1400);
-
+    }, 1500);
     renderPanel();
 
-    // 2. Real Rize Commands Explorer
+    // Real Slash Commands Explorer
     const COMMANDS = [
       { cmd: "/play", cat: "music", desc: "Play a YouTube video, YouTube Mix, Spotify track, or Spotify playlist." },
-      { cmd: "/panel", cat: "music", desc: "Post the permanent interactive music control card in a text channel." },
-      { cmd: "/search", cat: "music", desc: "Search YouTube and pick from the top 5 tracks in a dropdown." },
-      { cmd: "/filter", cat: "music", desc: "Switch between Original HD, Bass Boost, Slowed + Reverb, Nightcore, and 8D." },
-      { cmd: "/volume", cat: "music", desc: "Adjust playback volume between 10% and 100% without clipping." },
-      { cmd: "/queue", cat: "music", desc: "View the current track and upcoming songs in the queue." },
-      { cmd: "/skip", cat: "music", desc: "Skip directly to the next queued song." },
-      { cmd: "/247", cat: "music", desc: "Keep Rize connected in your voice channel around the clock." },
+      { cmd: "/panel", cat: "music", desc: "Post the permanent interactive music player in a text channel." },
+      { cmd: "/search", cat: "music", desc: "Search YouTube and pick from top 5 tracks in a dropdown." },
+      { cmd: "/filter", cat: "music", desc: "Switch Original HD, Bass Boost, Slowed + Reverb, Nightcore, or 8D." },
+      { cmd: "/volume", cat: "music", desc: "Set playback volume from 10% to 100% without clipping." },
+      { cmd: "/queue", cat: "music", desc: "Show the currently playing song and upcoming queue." },
+      { cmd: "/skip", cat: "music", desc: "Skip directly to the next song in the queue." },
+      { cmd: "/247", cat: "music", desc: "Keep Rize connected in your voice channel 24/7." },
       { cmd: "/roast", cat: "chat", desc: "Drop a sharp, witty roast on a server member." },
       { cmd: "/roastmode", cat: "chat", desc: "Toggle Roast Mode on or off for a channel or DM." },
-      { cmd: "/aichannel", cat: "chat", desc: "Enable live multi-turn chat and real-time search in a channel." },
-      { cmd: "/vcchat", cat: "chat", desc: "Ask Rize a question and hear the spoken answer inside your voice call." },
-      { cmd: "/say", cat: "chat", desc: "Speak a line aloud directly inside your current voice channel." },
+      { cmd: "/aichannel", cat: "chat", desc: "Enable live multi-turn chat and web search in a channel." },
+      { cmd: "/vcchat", cat: "chat", desc: "Ask Rize a question and hear the spoken answer in VC." },
+      { cmd: "/say", cat: "chat", desc: "Speak a line aloud directly inside your voice channel." },
       { cmd: "/automod", cat: "mod", desc: "Toggle anti-spam, anti-invite, and mass-mention protection." },
-      { cmd: "/warn", cat: "mod", desc: "Issue a warning to a member and log a moderation case." },
+      { cmd: "/warn", cat: "mod", desc: "Warn a member and log a moderation case." },
       { cmd: "/mute", cat: "mod", desc: "Timeout a member for a chosen number of minutes." },
-      { cmd: "/clear", cat: "mod", desc: "Bulk-delete the last 1 to 50 messages in a channel." },
-      { cmd: "/roles_panel", cat: "mod", desc: "Post clickable self-assignable role buttons for members." },
+      { cmd: "/clear", cat: "mod", desc: "Delete the last 1 to 50 messages in a channel." },
+      { cmd: "/roles_panel", cat: "mod", desc: "Post clickable self-assignable role buttons." },
     ];
 
     const cmdGrid = document.getElementById("cmd-grid");
-    const tabBtns = document.querySelectorAll(".tab-btn");
-
-    function renderCommands(cat) {
-      const list = cat === "all" ? COMMANDS : COMMANDS.filter(c => c.cat === cat);
-      cmdGrid.innerHTML = list.map(c => `
+    const tabs = document.querySelectorAll(".tab-btn");
+    function renderCmds(cat) {
+      const items = cat === "all" ? COMMANDS : COMMANDS.filter(c => c.cat === cat);
+      cmdGrid.innerHTML = items.map(c => `
         <button type="button" class="cmd-card" data-copy="${c.cmd}">
           <div class="cmd-top">
             <span class="cmd-name">${c.cmd}</span>
@@ -1196,44 +1534,22 @@
           <span class="cmd-desc">${c.desc}</span>
         </button>
       `).join("");
-
       cmdGrid.querySelectorAll(".cmd-card").forEach(card => {
         card.addEventListener("click", () => {
-          const text = card.getAttribute("data-copy");
-          const label = card.querySelector(".cmd-copy");
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).catch(() => {});
-          }
-          label.textContent = "Copied";
-          setTimeout(() => { label.textContent = "Copy"; }, 1200);
+          const txt = card.getAttribute("data-copy");
+          const lbl = card.querySelector(".cmd-copy");
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+          lbl.textContent = "Copied";
+          setTimeout(() => { lbl.textContent = "Copy"; }, 1200);
         });
       });
     }
-
-    tabBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach(b => b.setAttribute("aria-selected", "false"));
-        btn.setAttribute("aria-selected", "true");
-        renderCommands(btn.getAttribute("data-cat"));
-      });
-    });
-
-    renderCommands("all");
-
-    // 3. Scroll Reveal Observer
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
-    } else {
-      document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
-    }
+    tabs.forEach(t => t.addEventListener("click", () => {
+      tabs.forEach(b => b.setAttribute("aria-selected", "false"));
+      t.setAttribute("aria-selected", "true");
+      renderCmds(t.getAttribute("data-cat"));
+    }));
+    renderCmds("all");
   </script>
 </body>
 </html>
