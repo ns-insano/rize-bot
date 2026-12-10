@@ -1137,6 +1137,8 @@
 
     btnStop.addEventListener("click", () => {
       isPlaying = false;
+      elQueue.classList.remove("open");
+      btnQueue.setAttribute("aria-expanded", "false");
       elStatus.textContent = "Playback stopped and queue cleared";
       renderPanel();
     });
