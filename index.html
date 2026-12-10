@@ -185,7 +185,7 @@
       transform: rotate(180deg);
     }
 
-    /* Welcomer-style Two-Stage Popover Panel */
+    /* Welcomer-style Two-Stage Popover Panel with smooth open/close spring animation */
     .popover-panel {
       position: absolute;
       top: calc(100% + 10px);
@@ -193,20 +193,48 @@
       width: min(460px, 90vw);
       background: var(--bg-nav);
       border: 1px solid var(--border-dark);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 0.75rem;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      transform-origin: top left;
       opacity: 0;
-      transform: translateY(-6px) scale(0.98);
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.95);
       pointer-events: none;
-      transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+      transition:
+        opacity 170ms cubic-bezier(0.4, 0, 1, 1),
+        transform 170ms cubic-bezier(0.4, 0, 1, 1),
+        visibility 0ms linear 170ms;
     }
 
     .popover-panel.open {
       opacity: 1;
+      visibility: visible;
       transform: translateY(0) scale(1);
       pointer-events: auto;
+      transition:
+        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0ms linear 0ms;
     }
+
+    .popover-panel .popover-item {
+      opacity: 0;
+      transform: translateY(-4px);
+      transition:
+        opacity 160ms ease,
+        transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 140ms ease;
+    }
+
+    .popover-panel.open .popover-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .popover-panel.open .popover-item:nth-child(1) { transition-delay: 25ms; }
+    .popover-panel.open .popover-item:nth-child(2) { transition-delay: 55ms; }
+    .popover-panel.open .popover-item:nth-child(3) { transition-delay: 85ms; }
+    .popover-panel.open .popover-item:nth-child(4) { transition-delay: 115ms; }
 
     .popover-item {
       display: flex;
@@ -424,11 +452,20 @@
 
     /* Authentic Discord Cozy Message Mockup */
     .discord-window {
-      background: var(--discord-bg);
-      border-radius: 8px;
+      background: #141822;
+      border: 1px solid #242C3E;
+      border-radius: 10px;
       padding: 1.15rem 1.25rem;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
       text-align: left;
+    }
+
+    /* Hero Discord message sits seamlessly on dark obsidian (NO grey box behind it!) */
+    .hero-band .discord-window {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0.25rem 0;
     }
 
     .discord-msg {
@@ -637,16 +674,28 @@
     }
 
     .d-queue {
-      margin-top: 0.5rem;
-      background: var(--discord-embed);
+      margin-top: 0;
+      background: #141822;
       border-left: 3px solid var(--primary);
-      border-radius: 4px;
-      padding: 0.6rem 0.75rem;
-      display: none;
+      border-radius: 6px;
+      padding: 0 0.75rem;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
       font-size: 0.8rem;
       color: var(--discord-text);
+      transition:
+        max-height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 200ms ease,
+        margin-top 220ms ease,
+        padding 220ms ease;
     }
-    .d-queue.open { display: block; }
+    .d-queue.open {
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      max-height: 220px;
+      opacity: 1;
+    }
     .d-queue-row {
       display: flex;
       justify-content: space-between;
