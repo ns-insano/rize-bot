@@ -30,8 +30,16 @@
       --discord-text: #DBDEE1;
       --discord-muted: #949BA4;
       --discord-blurple: #5865F2;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-press: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
     }
 
     *, *::before, *::after {
@@ -548,7 +556,8 @@
       width: 86px;
       height: 86px;
       border-radius: 8px;
-      border: 1px solid #333C52;
+      outline: 1px solid oklch(1 0 0 / 0.1);
+      outline-offset: -1px;
       overflow: hidden;
       background: #151A24;
     }
@@ -610,16 +619,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Unified Discord Components V2 Single Card Container */
+    /* Unified Discord Components V2 Single Card Container (Concentric radii + subtle dark elevation ring) */
     .rize-v2-container {
       background: #141720;
-      border: 1px solid #2A3142;
+      border: 1px solid transparent;
       border-left: 4px solid var(--primary);
-      border-radius: 10px;
-      padding: 0.75rem;
+      border-radius: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 32px -12px rgba(0, 0, 0, 0.45);
     }
 
     .rize-v2-sep {
@@ -628,36 +638,143 @@
       margin: 0.1rem 0;
     }
 
+    /* Live 3-bar GPU Equalizer Indicator (transform-only) */
+    .eq-pill {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #B8C2D6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--primary);
+      transform-origin: bottom;
+      animation: eqBounce 0.9s var(--ease-out) infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.22s; animation-duration: 0.72s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.42s; animation-duration: 1.05s; }
+    .eq-pill.is-paused .eq-bars span {
+      animation: none;
+      transform: scaleY(0.28);
+      background: #54607A;
+    }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.28); }
+      100% { transform: scaleY(1); }
+    }
+
     .d-vol-select {
       width: 100%;
-      min-height: 38px;
+      min-height: 40px;
       padding: 0 12px;
       border-radius: 6px;
-      border: 1px solid #2E3444;
-      background: #0D1017;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #090C12;
       color: #F2F3F5;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       outline: none;
-      transition: border-color 140ms ease;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 140ms var(--ease-out);
     }
 
-    .d-vol-select:hover,
+    @media (hover: hover) {
+      .d-vol-select:hover {
+        border-color: var(--primary);
+      }
+      .d-queue-row:hover {
+        background: rgba(59, 107, 255, 0.14);
+      }
+    }
+
     .d-vol-select:focus-visible {
       border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59, 107, 255, 0.28);
     }
 
     .d-queue-row {
       cursor: pointer;
       border-radius: 4px;
-      padding: 4px 6px;
+      padding: 6px 8px;
       transition: background-color 120ms ease;
     }
 
-    .d-queue-row:hover {
-      background: rgba(59, 107, 255, 0.14);
+    /* Inset Command Search Input (darker than surface per interface-design) */
+    .cmd-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cmd-search {
+      min-height: 40px;
+      width: min(260px, 100%);
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #090C12;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    }
+
+    .cmd-search::placeholder {
+      color: #6B7280;
+    }
+
+    .cmd-search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 107, 255, 0.22);
+    }
+
+    /* Tactile Toast Notification */
+    .rize-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 260;
+      background: #151A24;
+      color: #F8FAFC;
+      border: 1px solid transparent;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.5);
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(0.95);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .rize-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .eq-bars span { animation: none; transform: scaleY(0.6); }
     }
 
     /* Authentic Discord Interactive Buttons */
@@ -1324,6 +1441,10 @@
                 <span class="discord-user">Rize</span>
                 <span class="bot-tag">APP</span>
                 <span class="discord-time">Today at 22:15</span>
+                <span class="eq-pill" id="eq-pill">
+                  <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span id="eq-label">Live · 48 kHz</span>
+                </span>
               </div>
 
               <div class="rize-v2-container">
@@ -1506,11 +1627,14 @@
             <h2>Slash Commands</h2>
             <p>Click any command to copy it straight to your clipboard.</p>
           </div>
-          <div class="cmd-tabs" role="tablist" aria-label="Filter commands">
-            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="music">Music</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="chat">Chat &amp; Voice</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mod">Moderation</button>
+          <div class="cmd-controls">
+            <input type="search" class="cmd-search" id="cmd-search" placeholder="Search commands (/solo, /roast...)" aria-label="Search slash commands" />
+            <div class="cmd-tabs" role="tablist" aria-label="Filter commands">
+              <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="music">Music</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="chat">Chat &amp; Voice</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="mod">Moderation</button>
+            </div>
           </div>
         </div>
         <div class="cmd-grid" id="cmd-grid"></div>
@@ -1548,6 +1672,8 @@
       <a href="privacy.html">Privacy</a>
     </div>
   </footer>
+
+  <div class="rize-toast" id="rize-toast" role="status" aria-live="polite"></div>
 
   <script>
     // Navbar Popover (Welcomer HeadlessUI-style click toggle + Escape/outside close)
@@ -1653,7 +1779,19 @@
     const btnSolo = document.getElementById("btn-solo");
     const btnStop = document.getElementById("btn-stop");
     const selVol = document.getElementById("sel-vol");
+    const eqPill = document.getElementById("eq-pill");
+    const eqLabel = document.getElementById("eq-label");
+    const toastEl = document.getElementById("rize-toast");
+    let toastTimer = null;
     let currentVolPct = 100;
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 1600);
+    }
 
     function targetVolume() {
       return (currentVolPct / 100) * 0.65;
@@ -1733,6 +1871,8 @@
         elMeta.textContent = "";
         elBar.classList.add("hidden");
         if (elArt) elArt.src = RIZE_LOGO;
+        if (eqPill) eqPill.classList.add("is-paused");
+        if (eqLabel) eqLabel.textContent = "Idle";
       } else {
         const t = TRACKS[idx];
         elTitle.textContent = t.title;
@@ -1741,6 +1881,8 @@
         elBar.classList.remove("hidden");
         elFill.style.width = `${pct}%`;
         if (elArt) elArt.src = t.art;
+        if (eqPill) eqPill.classList.remove("is-paused");
+        if (eqLabel) eqLabel.textContent = "Live · 48 kHz";
       }
       btnLoop.textContent = loopOn ? "Loop: On" : "Loop";
       btnLoop.classList.toggle("success", loopOn);
@@ -1785,10 +1927,12 @@
     selVol.addEventListener("change", () => {
       currentVolPct = Math.max(20, Math.min(100, Number(selVol.value) || 100));
       audio.volume = targetVolume();
+      showToast(`Volume set to ${currentVolPct}%`);
     });
     btnLoop.addEventListener("click", () => {
       loopOn = !loopOn;
       renderPanel();
+      showToast(loopOn ? "Loop enabled" : "Loop disabled");
     });
     btnStop.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1861,9 +2005,22 @@
     ];
 
     const cmdGrid = document.getElementById("cmd-grid");
+    const cmdSearch = document.getElementById("cmd-search");
     const tabs = document.querySelectorAll(".tab-btn");
-    function renderCmds(cat) {
-      const items = cat === "all" ? COMMANDS : COMMANDS.filter(c => c.cat === cat);
+    let activeCat = "all";
+
+    function renderCmds(cat = activeCat) {
+      activeCat = cat;
+      const q = (cmdSearch ? cmdSearch.value : "").trim().toLowerCase();
+      const items = COMMANDS.filter((c) => {
+        const catOk = cat === "all" || c.cat === cat;
+        const qOk = !q || c.cmd.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      if (!items.length) {
+        cmdGrid.innerHTML = `<div style="grid-column:1/-1;color:#9CA3AF;font-size:0.92rem;padding:1.25rem 0;">No commands match "${q.replace(/</g, "&lt;")}".</div>`;
+        return;
+      }
       cmdGrid.innerHTML = items.map(c => `
         <button type="button" class="cmd-card" data-copy="${c.cmd}">
           <div class="cmd-top">
@@ -1879,9 +2036,13 @@
           const lbl = card.querySelector(".cmd-copy");
           if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
           lbl.textContent = "Copied";
+          showToast(`Copied ${txt}`);
           setTimeout(() => { lbl.textContent = "Copy"; }, 1200);
         });
       });
+    }
+    if (cmdSearch) {
+      cmdSearch.addEventListener("input", () => renderCmds(activeCat));
     }
     tabs.forEach(t => t.addEventListener("click", () => {
       tabs.forEach(b => b.setAttribute("aria-selected", "false"));
