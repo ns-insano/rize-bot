@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Rize</title>
+  <meta name="theme-color" content="#3B6BFF" />
+  <link rel="icon" type="image/png" href="assets/rize_discord_avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #3B6BFF;
+      --primary-dark: #2555E6;
+      --bg-dark: #0D1017;
+      --bg-nav: #090C12;
+      --bg-elev: #151A24;
+      --bg-elev-2: #1B2230;
+      --border: #252E42;
+      --border-strong: #54607A;
+      --ink: #FFFFFF;
+      --ink-sec: #B8C2D6;
+      --ink-muted: #8E9BB5;
+      --success: #22C55E;
+      --danger: #EF4444;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-press: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif; background: var(--bg-dark); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg-dark); color: var(--ink); min-height: 100vh; overflow-x: clip; }
+    a, button, select { cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    .container { width: min(1160px, 100% - 2rem); margin-inline: auto; }
+
+    header { position: sticky; top: 0; z-index: 100; background: var(--bg-nav); border-bottom: 1px solid var(--border); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; color: #FFFFFF; text-decoration: none; font-size: 1.2rem; font-weight: 700; min-height: 44px; }
+    .brand img { width: 32px; height: 32px; border-radius: 6px; }
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 40px; padding: 0 1.05rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600;
+      border: 1px solid transparent; text-decoration: none;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms var(--ease-press);
+    }
+    .btn:active { transform: scale(0.965); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    @media (hover: hover) { .btn-primary:hover { background: var(--primary-dark); } }
+    .btn-secondary { background: var(--bg-elev); color: #FFFFFF; border-color: var(--border-strong); }
+    @media (hover: hover) { .btn-secondary:hover { background: var(--bg-elev-2); } }
+    .btn-danger { background: #991B1B; color: #FFFFFF; border-color: var(--danger); }
+    @media (hover: hover) { .btn-danger:hover { background: #B91C1C; } }
+
+    main { padding: 2.25rem 0 4.5rem; }
+
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .page-head h1 { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 900; letter-spacing: -0.025em; }
+    .page-head p { color: var(--ink-sec); font-size: 0.95rem; margin-top: 0.3rem; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      background: var(--bg-elev); border: 1px solid var(--border); color: var(--ink-sec);
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-muted); }
+    .status-pill.live { border-color: #166534; color: #DCFCE7; }
+    .status-pill.live .status-dot { background: var(--success); }
+
+    /* Connection Bar */
+    .connect-card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.15rem 1.25rem; margin-bottom: 1.75rem;
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 0.85rem; align-items: end;
+    }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-sec); margin-bottom: 0.35rem; }
+    .field input, .field select {
+      width: 100%; min-height: 42px; padding: 0 0.85rem; border-radius: 6px;
+      background: #0B0E15; border: 1px solid var(--border-strong); color: #FFFFFF; font-size: 0.88rem;
+    }
+
+    /* Dashboard Grid */
+    .dash-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.25rem;
+      animation: fadeUp 320ms var(--ease-out) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.9rem; color: #FFFFFF; }
+
+    /* Server List */
+    .guild-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .guild-btn {
+      width: 100%; text-align: left; display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.7rem 0.8rem; border-radius: 8px; border: 1px solid transparent;
+      background: #10141E; color: #FFFFFF;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms var(--ease-press);
+    }
+    .guild-btn:active { transform: scale(0.98); }
+    .guild-btn.active { background: #192338; border-color: var(--primary); }
+    @media (hover: hover) { .guild-btn:hover:not(.active) { background: var(--bg-elev-2); } }
+
+    .guild-icon {
+      width: 38px; height: 38px; border-radius: 8px; background: #232B3D;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; overflow: hidden;
+    }
+    .guild-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .guild-name { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .guild-sub { font-size: 0.76rem; color: var(--ink-muted); }
+
+    /* Right Workspace */
+    .workspace { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .setting-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.95rem 0; border-bottom: 1px solid var(--border);
+    }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-row:first-of-type { padding-top: 0; }
+    .setting-title { font-size: 0.95rem; font-weight: 600; color: #FFFFFF; }
+    .setting-desc { font-size: 0.83rem; color: var(--ink-sec); margin-top: 2px; }
+
+    /* Accessible Switch */
+    .switch {
+      position: relative; width: 48px; height: 28px; flex-shrink: 0;
+      background: #2C3548; border-radius: 999px; border: 1px solid var(--border-strong);
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 50%; background: #FFFFFF;
+      transition: transform 180ms var(--ease-out);
+    }
+    .switch[aria-checked="true"] { background: var(--primary); border-color: var(--primary); }
+    .switch[aria-checked="true"]::after { transform: translateX(20px); }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem; }
+
+    .cmd-box {
+      margin-top: 0.85rem; background: #0B0E15; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.9rem 1rem; font-family: Consolas, "Courier New", monospace; font-size: 0.84rem; color: #E2E8F0;
+      white-space: pre-wrap; line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200;
+      background: #141B29; border: 1px solid var(--primary); color: #FFFFFF;
+      padding: 0.7rem 1.1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 180ms ease, transform 200ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .connect-card, .dash-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/rize_discord_avatar.png" alt="Rize logo" width="32" height="32" />
+        <span>Rize Admin</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="index.html">Back to Site</a>
+        <a
+          class="btn btn-primary"
+          href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Add to Server</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Server Admin Dashboard</h1>
+        <p>Manage Auto-Mod, Roast Mode, audio filters, and live voice playback for your Discord servers.</p>
+      </div>
+      <div class="status-pill" id="conn-pill">
+        <span class="status-dot"></span>
+        <span id="conn-text">Not connected to live bot</span>
+      </div>
+    </div>
+
+    <!-- Live Bot API Connection -->
+    <div class="connect-card">
+      <div class="field">
+        <label for="api-url">Rize Bot Host URL (local PC or cloud server)</label>
+        <input id="api-url" type="url" value="http://127.0.0.1:8765" placeholder="http://127.0.0.1:8765" />
+      </div>
+      <div class="field">
+        <label for="admin-key">Admin Key</label>
+        <input id="admin-key" type="password" value="rize-admin-2026" placeholder="Enter RIZE_ADMIN_KEY" />
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-connect" style="min-height: 42px;">Connect Live</button>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Left: Server Selector -->
+      <aside class="card">
+        <h2>Your Servers</h2>
+        <div class="guild-list" id="guild-list">
+          <div style="font-size: 0.85rem; color: var(--ink-muted); line-height: 1.55;">
+            Click <strong>Connect Live</strong> to load your connected Discord servers, or use the Quick Command Generator on the right.
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Live Controls & Settings -->
+      <section class="workspace">
+        <div class="card" id="live-panel" style="display: none;">
+          <h2 id="active-guild-name">Server Settings</h2>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Live Voice Playback</div>
+              <div class="setting-desc" id="live-vc-status">Not in a voice channel</div>
+            </div>
+            <div class="action-bar" style="margin-top: 0;">
+              <button type="button" class="btn btn-secondary" data-vol="50">50%</button>
+              <button type="button" class="btn btn-secondary" data-vol="75">75%</button>
+              <button type="button" class="btn btn-secondary" data-vol="100">100%</button>
+              <button type="button" class="btn btn-danger" id="btn-live-stop">Stop</button>
+              <button type="button" class="btn btn-secondary" id="btn-live-leave">Leave VC</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Auto-Moderation</div>
+              <div class="setting-desc">Blocks burst spam, mass mentions, and unauthorized Discord invites.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="true" id="sw-automod" aria-label="Toggle Auto-Moderation"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Roast Mode</div>
+              <div class="setting-desc">Switches Rize chat replies into sharp, witty friend banter.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="sw-roast" aria-label="Toggle Roast Mode"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">24/7 Voice Mode</div>
+              <div class="setting-desc">Keep Rize inside the voice channel even when nobody is talking.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="sw-247" aria-label="Toggle 24/7 Voice Mode"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Track Loop</div>
+              <div class="setting-desc">Repeat the currently playing track automatically.</div>
+            </div>
+            <button type="button" class="switch" role="switch" aria-checked="false" id="sw-loop" aria-label="Toggle Track Loop"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Default Audio Filter</div>
+              <div class="setting-desc">Original HD keeps studio mastering intact without distortion.</div>
+            </div>
+            <div class="field" style="min-width: 185px;">
+              <select id="sel-filter" aria-label="Default Audio Filter">
+                <option value="normal">Original HD</option>
+                <option value="bass">Bass Boost</option>
+                <option value="slowed">Slowed + Reverb</option>
+                <option value="nightcore">Nightcore</option>
+                <option value="8d">8D Spatial</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Always-Available Server Admin Command Builder -->
+        <div class="card">
+          <h2>Quick Server Setup Commands</h2>
+          <p style="font-size: 0.88rem; color: var(--ink-sec);">
+            Run these commands directly in any Discord server where you have Administrator or Manage Server permissions:
+          </p>
+          <div class="cmd-box" id="setup-cmds">/panel
+/automod mode:on
+/roastmode mode:off
+/filter preset:normal
+/roles_panel</div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" id="btn-copy-cmds">Copy Setup Commands</button>
+            <a
+              class="btn btn-secondary"
+              href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Invite Rize to Another Server</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const apiInput = document.getElementById("api-url");
+    const keyInput = document.getElementById("admin-key");
+    const btnConnect = document.getElementById("btn-connect");
+    const connPill = document.getElementById("conn-pill");
+    const connText = document.getElementById("conn-text");
+    const guildList = document.getElementById("guild-list");
+    const livePanel = document.getElementById("live-panel");
+    const activeGuildName = document.getElementById("active-guild-name");
+    const liveVcStatus = document.getElementById("live-vc-status");
+    const toastEl = document.getElementById("toast");
+
+    const swAutomod = document.getElementById("sw-automod");
+    const swRoast = document.getElementById("sw-roast");
+    const sw247 = document.getElementById("sw-247");
+    const swLoop = document.getElementById("sw-loop");
+    const selFilter = document.getElementById("sel-filter");
+
+    let guilds = [];
+    let selectedId = "";
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function apiHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "X-Rize-Admin": keyInput.value.trim(),
+      };
+    }
+
+    function baseUrl() {
+      return apiInput.value.trim().replace(/\/+$/, "");
+    }
+
+    function renderGuilds() {
+      if (!guilds.length) {
+        guildList.innerHTML = `<div style="font-size:0.85rem;color:var(--ink-muted);">No connected servers found.</div>`;
+        livePanel.style.display = "none";
+        return;
+      }
+      guildList.innerHTML = guilds.map(g => `
+        <button type="button" class="guild-btn ${g.id === selectedId ? "active" : ""}" data-gid="${g.id}">
+          <span class="guild-icon">
+            ${g.icon_url ? `<img src="${g.icon_url}" alt="" />` : g.name.slice(0, 2).toUpperCase()}
+          </span>
+          <span style="min-width:0;">
+            <div class="guild-name">${g.name}</div>
+            <div class="guild-sub">${g.member_count} members${g.vc_name ? ` · In ${g.vc_name}` : ""}</div>
+          </span>
+        </button>
+      `).join("");
+
+      guildList.querySelectorAll(".guild-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          selectedId = b.getAttribute("data-gid");
+          renderGuilds();
+          renderSelected();
+        });
+      });
+    }
+
+    function renderSelected() {
+      const g = guilds.find(x => x.id === selectedId);
+      if (!g) { livePanel.style.display = "none"; return; }
+      livePanel.style.display = "block";
+      activeGuildName.textContent = `${g.name} — Live Admin Controls`;
+      liveVcStatus.textContent = g.now_playing
+        ? `Playing "${g.now_playing}" in ${g.vc_name || "VC"} · Vol ${g.volume}% · Queue: ${g.queue_len}`
+        : (g.vc_name ? `Connected in ${g.vc_name} · Idle · Vol ${g.volume}%` : "Not currently in a voice channel");
+
+      swAutomod.setAttribute("aria-checked", String(!!g.settings.automod_enabled));
+      swRoast.setAttribute("aria-checked", String(!!g.settings.roast_mode));
+      sw247.setAttribute("aria-checked", String(!!g.settings.stay_247));
+      swLoop.setAttribute("aria-checked", String(!!g.settings.loop_track));
+      selFilter.value = g.settings.audio_filter || "normal";
+    }
+
+    async function loadGuilds(silent = false) {
+      try {
+        const r = await fetch(`${baseUrl()}/api/guilds`, { headers: apiHeaders() });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const d = await r.json();
+        guilds = d.guilds || [];
+        if (!selectedId && guilds.length) selectedId = guilds[0].id;
+        connPill.classList.add("live");
+        connText.textContent = `Connected · ${d.bot_name} (${guilds.length} servers)`;
+        renderGuilds();
+        renderSelected();
+        if (!silent) showToast(`Connected to ${d.bot_name}`);
+      } catch (err) {
+        connPill.classList.remove("live");
+        connText.textContent = "Offline / Setup Mode";
+        if (!silent) showToast("Could not reach bot host — check URL & Admin Key");
+      }
+    }
+
+    async function saveSetting(patch) {
+      if (!selectedId) return;
+      try {
+        const r = await fetch(`${baseUrl()}/api/guild/settings`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ guild_id: selectedId, ...patch }),
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        showToast("Setting saved live");
+        loadGuilds(true);
+      } catch {
+        showToast("Failed to save setting");
+      }
+    }
+
+    async function sendAction(action, value) {
+      if (!selectedId) return;
+      try {
+        const r = await fetch(`${baseUrl()}/api/guild/action`, {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ guild_id: selectedId, action, value }),
+        });
+        const d = await r.json();
+        showToast(d.message || "Action executed");
+        loadGuilds(true);
+      } catch {
+        showToast("Action failed");
+      }
+    }
+
+    btnConnect.addEventListener("click", () => loadGuilds(false));
+    swAutomod.addEventListener("click", () => saveSetting({ automod_enabled: swAutomod.getAttribute("aria-checked") !== "true" }));
+    swRoast.addEventListener("click", () => saveSetting({ roast_mode: swRoast.getAttribute("aria-checked") !== "true" }));
+    sw247.addEventListener("click", () => saveSetting({ stay_247: sw247.getAttribute("aria-checked") !== "true" }));
+    swLoop.addEventListener("click", () => saveSetting({ loop_track: swLoop.getAttribute("aria-checked") !== "true" }));
+    selFilter.addEventListener("change", () => saveSetting({ audio_filter: selFilter.value }));
+
+    document.querySelectorAll("[data-vol]").forEach(b => {
+      b.addEventListener("click", () => sendAction("volume", Number(b.getAttribute("data-vol"))));
+    });
+    document.getElementById("btn-live-stop").addEventListener("click", () => sendAction("stop"));
+    document.getElementById("btn-live-leave").addEventListener("click", () => sendAction("leave"));
+
+    document.getElementById("btn-copy-cmds").addEventListener("click", () => {
+      const txt = document.getElementById("setup-cmds").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast("Setup commands copied");
+    });
+
+    // Auto-connect silently if local PC Rize bot is running
+    loadGuilds(true);
+  </script>
+</body>
+</html>
