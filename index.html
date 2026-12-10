@@ -610,9 +610,59 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Unified Discord Components V2 Single Card Container */
+    .rize-v2-container {
+      background: #141720;
+      border: 1px solid #2A3142;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .rize-v2-sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 0.1rem 0;
+    }
+
+    .d-vol-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid #2E3444;
+      background: #0D1017;
+      color: #F2F3F5;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .d-vol-select:hover,
+    .d-vol-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    .d-queue-row {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 4px 6px;
+      transition: background-color 120ms ease;
+    }
+
+    .d-queue-row:hover {
+      background: rgba(59, 107, 255, 0.14);
+    }
+
     /* Authentic Discord Interactive Buttons */
     .d-rows {
-      margin-top: 0.6rem;
+      margin-top: 0;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1276,35 +1326,49 @@
                 <span class="discord-time">Today at 22:15</span>
               </div>
 
-              <div class="rize-card">
-                <div class="rize-art">
-                  <img id="demo-art" src="https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/300x300bb.jpg" alt="Now playing artwork" width="86" height="86" />
-                </div>
-                <div class="rize-info">
-                  <div class="rize-track" id="demo-title">Starboy</div>
-                  <div class="rize-artist" id="demo-artist">The Weeknd ft. Daft Punk</div>
-                  <div class="rize-bar" id="demo-bar">
-                    <div class="rize-bar-fill" id="demo-fill"></div>
+              <div class="rize-v2-container">
+                <div class="rize-card">
+                  <div class="rize-art">
+                    <img id="demo-art" src="https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b5/92/bb/b592bb72-52e3-e756-9b26-9f56d08f47ab/16UMGIM67864.rgb.jpg/300x300bb.jpg" alt="Now playing artwork" width="86" height="86" />
                   </div>
-                  <div class="rize-meta" id="demo-meta">3:50  ·  INSANO!</div>
+                  <div class="rize-info">
+                    <div class="rize-track" id="demo-title">Starboy</div>
+                    <div class="rize-artist" id="demo-artist">The Weeknd ft. Daft Punk</div>
+                    <div class="rize-bar" id="demo-bar">
+                      <div class="rize-bar-fill" id="demo-fill"></div>
+                    </div>
+                    <div class="rize-meta" id="demo-meta">3:50  ·  INSANO!  ·  Spotify</div>
+                  </div>
                 </div>
-              </div>
 
-              <div class="d-rows">
-                <div class="d-row">
-                  <button type="button" class="d-btn primary" id="btn-play">Play</button>
-                  <button type="button" class="d-btn" id="btn-queue" aria-expanded="false">Queue</button>
-                  <button type="button" class="d-btn" id="btn-filter">Filter</button>
-                  <button type="button" class="d-btn" id="btn-leave">Leave</button>
-                </div>
-                <div class="d-row">
-                  <button type="button" class="d-btn" id="btn-vol">Vol 100%</button>
-                  <button type="button" class="d-btn" id="btn-loop" aria-pressed="false">Loop</button>
-                  <button type="button" class="d-btn danger" id="btn-stop">Stop</button>
-                </div>
-              </div>
+                <div class="rize-v2-sep"></div>
 
-              <div class="d-queue" id="demo-queue"></div>
+                <div class="d-rows">
+                  <div class="d-row">
+                    <button type="button" class="d-btn primary" id="btn-play">Play</button>
+                    <button type="button" class="d-btn" id="btn-skip">Skip</button>
+                    <button type="button" class="d-btn" id="btn-queue" aria-expanded="false">Queue</button>
+                    <button type="button" class="d-btn" id="btn-leave">Leave</button>
+                  </div>
+                  <div class="d-row">
+                    <button type="button" class="d-btn" id="btn-loop" aria-pressed="false">Loop</button>
+                    <button type="button" class="d-btn" id="btn-solo" aria-expanded="false">Solo</button>
+                    <button type="button" class="d-btn danger" id="btn-stop">Stop</button>
+                  </div>
+                  <div class="d-row">
+                    <select class="d-vol-select" id="sel-vol" aria-label="Playback volume">
+                      <option value="100" selected>Volume: 100% — Max (Original HD)</option>
+                      <option value="85">Volume: 85% — High</option>
+                      <option value="70">Volume: 70% — Medium-High</option>
+                      <option value="50">Volume: 50% — Medium</option>
+                      <option value="35">Volume: 35% — Low</option>
+                      <option value="20">Volume: 20% — Quiet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="d-queue" id="demo-queue"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1383,40 +1447,40 @@
 
         <div class="feature-grid">
           <div class="feature-tile">
-            <h3>48 kHz Voice Audio</h3>
-            <p>Fullband 20 kHz Opus music tuning with automatic bitrate scaling and zero distortion above 100%.</p>
+            <h3>48 kHz Zero-Cut Audio</h3>
+            <p>Fullband 20 kHz Opus with a 5-second RAM jitter buffer, studio peak limiter, and 10% FEC so audio never cuts or clips.</p>
           </div>
           <div class="feature-tile">
             <h3>Spotify &amp; YouTube Mixes</h3>
-            <p>Paste Spotify playlists, albums, mobile short links, or YouTube Mixes and Rize queues every track.</p>
+            <p>Paste Spotify tracks, albums, playlists, or YouTube Mixes — Rize displays real Spotify titles and queues every song.</p>
           </div>
           <div class="feature-tile">
-            <h3>Permanent Music Panel</h3>
-            <p>Pin one clean interactive player card in your text channel with Play, Queue, Filter, Volume, Loop, and Stop.</p>
+            <h3>Unified Single-Card Panel</h3>
+            <p>Auto-creates #rize-music on join with one clean Components V2 card holding Play, Skip, Queue, Solo, Loop, and Volume.</p>
           </div>
           <div class="feature-tile">
-            <h3>Live Audio Filters</h3>
-            <p>Switch cleanly between Original HD, Bass Boost, Slowed + Reverb, Nightcore, and 8D Spatial.</p>
+            <h3>Solo In-Chat Listening</h3>
+            <p>Use /solo or press Solo to play full MP3 tracks or pick songs from a Spotify album privately in chat — no VC needed.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>True Multi-Server Voice</h3>
+            <p>Every server runs its own isolated voice connection, queue, volume, and music panel simultaneously.</p>
+          </div>
+          <div class="feature-tile">
+            <h3>Auto Server Language</h3>
+            <p>Scans recent server chat on join and automatically chats and roasts in your community's native language.</p>
           </div>
           <div class="feature-tile">
             <h3>Exact-Second Resume</h3>
             <p>Remembers your exact track timestamp across brief disconnects, empty-VC pauses, and restarts.</p>
           </div>
           <div class="feature-tile">
-            <h3>Smart VC Follow</h3>
-            <p>Follows you across voice channels, stays active while friends listen, and leaves cleanly when empty.</p>
-          </div>
-          <div class="feature-tile">
             <h3>Multi-Turn Server Chat</h3>
-            <p>Natural conversation in DMs, mentions, and dedicated AI channels with rolling context memory.</p>
+            <p>Natural conversation in DMs, mentions, name triggers, and AI channels with rolling context memory.</p>
           </div>
           <div class="feature-tile">
             <h3>Roast Mode</h3>
-            <p>Toggle sharp, witty banter per channel or DM with /roastmode or target a friend with /roast.</p>
-          </div>
-          <div class="feature-tile">
-            <h3>Voice Speech in VC</h3>
-            <p>Speak directly inside voice calls using /say or ask spoken questions with /vcchat.</p>
+            <p>Toggle sharp, real-life banter per channel or DM with /roastmode or target a friend with /roast.</p>
           </div>
           <div class="feature-tile">
             <h3>Auto-Moderation</h3>
@@ -1428,7 +1492,7 @@
           </div>
           <div class="feature-tile">
             <h3>Instant Server Setup</h3>
-            <p>Create organized channels, moderation tools, and music panels in seconds with /setup_server.</p>
+            <p>Auto-colors Rize's role Royal Blue, creates #rize-music, and builds full server channels with /setup_server.</p>
           </div>
         </div>
       </div>
@@ -1582,29 +1646,22 @@
     const elQueue = document.getElementById("demo-queue");
 
     const btnPlay = document.getElementById("btn-play");
+    const btnSkip = document.getElementById("btn-skip");
     const btnQueue = document.getElementById("btn-queue");
-    const btnFilter = document.getElementById("btn-filter");
     const btnLeave = document.getElementById("btn-leave");
-    const btnVol = document.getElementById("btn-vol");
     const btnLoop = document.getElementById("btn-loop");
+    const btnSolo = document.getElementById("btn-solo");
     const btnStop = document.getElementById("btn-stop");
+    const selVol = document.getElementById("sel-vol");
+    let currentVolPct = 100;
 
     function targetVolume() {
-      return (VOLS[vIdx] / 100) * 0.65;
+      return (currentVolPct / 100) * 0.65;
     }
 
     function applyAudioFilter() {
-      const f = FILTERS[fIdx];
-      if (f === "Slowed + Reverb") {
-        audio.playbackRate = 0.85;
-        audio.preservesPitch = false;
-      } else if (f === "Nightcore") {
-        audio.playbackRate = 1.18;
-        audio.preservesPitch = false;
-      } else {
-        audio.playbackRate = 1.0;
-        audio.preservesPitch = true;
-      }
+      audio.playbackRate = 1.0;
+      audio.preservesPitch = true;
     }
 
     function animateCardSwap() {
@@ -1680,24 +1737,27 @@
         const t = TRACKS[idx];
         elTitle.textContent = t.title;
         elArtist.textContent = t.artist;
-        elMeta.textContent = `${t.dur}  ·  ${t.req}`;
+        elMeta.textContent = `${t.dur}  ·  ${t.req}  ·  Spotify`;
         elBar.classList.remove("hidden");
         elFill.style.width = `${pct}%`;
         if (elArt) elArt.src = t.art;
       }
-      elFTag.textContent = FILTERS[fIdx];
-      btnFilter.textContent = fIdx === 0 ? "Filter" : FILTERS[fIdx];
-      btnVol.textContent = `Vol ${VOLS[vIdx]}%`;
       btnLoop.textContent = loopOn ? "Loop: On" : "Loop";
       btnLoop.classList.toggle("success", loopOn);
       btnLoop.setAttribute("aria-pressed", String(loopOn));
 
       elQueue.innerHTML = TRACKS.map((t, i) => `
-        <div class="d-queue-row">
+        <div class="d-queue-row" data-track-idx="${i}">
           <span>${i === idx && playing ? "Now:" : i + 1 + "."} ${t.title} — ${t.artist}</span>
           <span>${t.dur}</span>
         </div>
       `).join("");
+      elQueue.querySelectorAll(".d-queue-row").forEach((row) => {
+        row.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          startClip(Number(row.getAttribute("data-track-idx")), true);
+        });
+      });
     }
 
     btnPlay.addEventListener("click", (e) => {
@@ -1708,19 +1768,23 @@
         startClip((idx + 1) % TRACKS.length, true);
       }
     });
+    btnSkip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startClip((idx + 1) % TRACKS.length, true);
+    });
     btnQueue.addEventListener("click", () => {
       const open = elQueue.classList.toggle("open");
       btnQueue.setAttribute("aria-expanded", String(open));
+      btnSolo.setAttribute("aria-expanded", "false");
     });
-    btnFilter.addEventListener("click", () => {
-      fIdx = (fIdx + 1) % FILTERS.length;
-      applyAudioFilter();
-      renderPanel();
+    btnSolo.addEventListener("click", () => {
+      const open = elQueue.classList.toggle("open");
+      btnSolo.setAttribute("aria-expanded", String(open));
+      btnQueue.setAttribute("aria-expanded", "false");
     });
-    btnVol.addEventListener("click", () => {
-      vIdx = (vIdx + 1) % VOLS.length;
+    selVol.addEventListener("change", () => {
+      currentVolPct = Math.max(20, Math.min(100, Number(selVol.value) || 100));
       audio.volume = targetVolume();
-      renderPanel();
     });
     btnLoop.addEventListener("click", () => {
       loopOn = !loopOn;
@@ -1731,6 +1795,7 @@
       stopAudioSmooth();
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
+      btnSolo.setAttribute("aria-expanded", "false");
       renderPanel();
     });
     btnLeave.addEventListener("click", (e) => {
@@ -1738,6 +1803,7 @@
       stopAudioSmooth();
       elQueue.classList.remove("open");
       btnQueue.setAttribute("aria-expanded", "false");
+      btnSolo.setAttribute("aria-expanded", "false");
       renderPanel();
     });
 
@@ -1773,15 +1839,16 @@
 
     // Real Slash Commands Explorer
     const COMMANDS = [
-      { cmd: "/play", cat: "music", desc: "Play a YouTube video, YouTube Mix, Spotify track, or Spotify playlist." },
-      { cmd: "/panel", cat: "music", desc: "Post the permanent interactive music player in a text channel." },
+      { cmd: "/play", cat: "music", desc: "Play a YouTube video, YouTube Mix, Spotify track, album, or playlist." },
+      { cmd: "/solo", cat: "music", desc: "Listen to any song or Spotify album privately in chat — no VC needed." },
+      { cmd: "/panel", cat: "music", desc: "Post the permanent unified single-card music player in any channel." },
       { cmd: "/search", cat: "music", desc: "Search YouTube and pick from top 5 tracks in a dropdown." },
-      { cmd: "/filter", cat: "music", desc: "Switch Original HD, Bass Boost, Slowed + Reverb, Nightcore, or 8D." },
-      { cmd: "/volume", cat: "music", desc: "Set playback volume from 10% to 100% without clipping." },
+      { cmd: "/volume", cat: "music", desc: "Set playback volume from 20% to 100% with studio peak limiting." },
       { cmd: "/queue", cat: "music", desc: "Show the currently playing song and upcoming queue." },
       { cmd: "/skip", cat: "music", desc: "Skip directly to the next song in the queue." },
       { cmd: "/247", cat: "music", desc: "Keep Rize connected in your voice channel 24/7." },
-      { cmd: "/roast", cat: "chat", desc: "Drop a sharp, witty roast on a server member." },
+      { cmd: "/language", cat: "chat", desc: "Auto-detect or set your server's chat and roast language." },
+      { cmd: "/roast", cat: "chat", desc: "Drop a sharp, real-life witty roast on a server member." },
       { cmd: "/roastmode", cat: "chat", desc: "Toggle Roast Mode on or off for a channel or DM." },
       { cmd: "/aichannel", cat: "chat", desc: "Enable live multi-turn chat and web search in a channel." },
       { cmd: "/vcchat", cat: "chat", desc: "Ask Rize a question and hear the spoken answer in VC." },
