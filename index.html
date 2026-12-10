@@ -1303,11 +1303,6 @@
               </div>
 
               <div class="d-queue" id="demo-queue"></div>
-
-              <div class="d-status" role="status" aria-live="polite">
-                <span id="demo-status">Click any button to test Rize's live panel</span>
-                <span id="demo-filter-tag">Original HD</span>
-              </div>
             </div>
           </div>
         </div>
@@ -1542,8 +1537,8 @@
     const elMeta = document.getElementById("demo-meta");
     const elBar = document.getElementById("demo-bar");
     const elFill = document.getElementById("demo-fill");
-    const elStatus = document.getElementById("demo-status");
-    const elFTag = document.getElementById("demo-filter-tag");
+    const elStatus = document.getElementById("demo-status") || { textContent: "" };
+    const elFTag = document.getElementById("demo-filter-tag") || { textContent: "" };
     const elQueue = document.getElementById("demo-queue");
 
     const btnPlay = document.getElementById("btn-play");
