@@ -1041,21 +1041,41 @@
     }
 
     .cmd-tabs {
-      display: flex;
+      position: relative;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.35rem;
+      padding: 4px;
+      border-radius: 10px;
+      background: #111622;
+      border: 1px solid var(--border-dark);
+    }
+
+    .rb-pill-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      border-radius: 7px;
+      background: var(--primary);
+      box-shadow: 0 2px 12px rgba(59, 107, 255, 0.38);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .tab-btn {
-      min-height: 40px;
-      padding: 0 1rem;
-      border-radius: 6px;
-      border: 1px solid var(--border-dark);
-      background: var(--bg-elev);
+      position: relative;
+      z-index: 1;
+      min-height: 36px;
+      padding: 0 0.95rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
       color: #D1D5DB;
       font-size: 0.875rem;
       font-weight: 600;
-      transition: background-color 140ms ease, color 140ms ease, transform 90ms var(--ease-press);
+      transition: color 160ms ease, transform 90ms var(--ease-press);
     }
 
     .tab-btn:active {
@@ -1063,8 +1083,6 @@
     }
 
     .tab-btn[aria-selected="true"] {
-      background: var(--primary);
-      border-color: var(--primary);
       color: #FFFFFF;
     }
 
@@ -1497,14 +1515,243 @@
       will-change: transform;
     }
 
+    /* 8. RotatingText Hero Badge */
+    .rb-rotator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.38rem 0.85rem 0.38rem 0.7rem;
+      margin-bottom: 1.25rem;
+      border-radius: 999px;
+      background: rgba(21, 26, 36, 0.82);
+      border: 1px solid rgba(59, 107, 255, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .rb-rotator-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3B6BFF;
+      box-shadow: 0 0 8px rgba(59, 107, 255, 0.9);
+      flex-shrink: 0;
+    }
+    .rb-rotator-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      overflow: hidden;
+      height: 1.35em;
+      padding: 0 0.45rem;
+      border-radius: 6px;
+      background: rgba(59, 107, 255, 0.18);
+      color: #93C5FD;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .rb-rotator-item {
+      display: inline-block;
+      white-space: nowrap;
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
+    }
+    .rb-rotator-item.is-exit {
+      transform: translateY(-115%);
+      opacity: 0;
+    }
+    .rb-rotator-item.is-enter {
+      transform: translateY(115%);
+      opacity: 0;
+      transition: none;
+    }
+
+    /* 9. CountUp Performance Stats Bar */
+    .rb-stats-row {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(2.5rem, 5vw, 3.75rem);
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .rb-stat {
+      background: rgba(20, 24, 34, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .rb-stat-val {
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .rb-stat-val span {
+      color: #60A5FA;
+    }
+    .rb-stat-lbl {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* 10. ScrollVelocity Dynamic Marquee Band */
+    .rb-velocity-band {
+      background: #090C12;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.05rem 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    .rb-velocity-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .rb-velocity-copy {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-right: 2rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94A3B8;
+      white-space: nowrap;
+    }
+    .rb-velocity-copy .v-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* 11. MagicBento Click-Wave Ripple */
+    @keyframes rbBentoRipple {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    .rb-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.35), rgba(59, 107, 255, 0.12) 60%, transparent 72%);
+      animation: rbBentoRipple 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 3;
+    }
+
+    /* 12. Floating macOS-Style Magnification Dock */
+    .rb-dock-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 180;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+    }
+    .rb-dock-wrap.is-shown {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .rb-dock {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.55rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 16px;
+      background: rgba(13, 16, 23, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .rb-dock-item {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #171D2B;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transform-origin: bottom center;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      will-change: transform;
+    }
+    .rb-dock-item:hover {
+      background: #20283B;
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #FFFFFF;
+    }
+    .rb-dock-item.is-primary {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: #FFFFFF;
+    }
+    .rb-dock-item::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: #0B0E14;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .rb-dock-item:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .rb-dock-sep {
+      width: 1px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.12);
+      align-self: center;
+      margin: 0 0.1rem;
+    }
+
+    @media (max-width: 900px) {
+      .rb-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 768px) {
+      .rb-dock-wrap {
+        display: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scroll-progress, .rb-aurora-canvas, .rb-spark-canvas { display: none !important; }
+      .scroll-progress, .rb-aurora-canvas, .rb-spark-canvas, .rb-dock-wrap { display: none !important; }
       .hero-beat-1, .hero-beat-2, .hero-beat-3, .hero-panel-in, .is-swapping { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
       .rb-blur-word { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
       .rb-shiny { animation: none !important; color: var(--shiny-base, #60A5FA) !important; background: none !important; }
       .rb-star-border::before { display: none !important; }
-      .rb-tilt-card, .rb-magnet { transform: none !important; }
+      .rb-tilt-card, .rb-magnet, .rb-velocity-track { transform: none !important; }
       .aos { opacity: 1 !important; transform: none !important; transition: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
@@ -1615,6 +1862,11 @@
       <canvas class="rb-aurora-canvas" id="rb-aurora-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
+          <div class="rb-rotator-pill hero-beat-1" aria-live="off">
+            <span class="rb-rotator-dot" aria-hidden="true"></span>
+            <span>Built for</span>
+            <span class="rb-rotator-box"><span class="rb-rotator-item" id="rb-rotator-text">48 kHz Music</span></span>
+          </div>
           <h1 class="hero-title" data-rb-blur="hero">Built for<br />your Discord<br />server.</h1>
           <p class="hero-subtitle hero-beat-2">
             <b>48 kHz Fullband voice music</b> for YouTube, Mixes, and Spotify playlists, paired with natural server chat, Roast Mode, and quiet moderation.
@@ -1694,7 +1946,55 @@
         </div>
         </div>
       </div>
+
+      <!-- ReactBits CountUp Performance Stats -->
+      <div class="container">
+        <div class="rb-stats-row">
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="48" data-rb-suffix=" kHz">48 kHz</span></div>
+            <div class="rb-stat-lbl">Fullband Studio Opus Audio</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="5" data-rb-suffix=" sec">5 sec</span></div>
+            <div class="rb-stat-lbl">RAM Jitter Cache · Zero Cuts</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="19" data-rb-suffix="+">19+</span></div>
+            <div class="rb-stat-lbl">Native Slash Commands</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="99.9" data-rb-decimals="1" data-rb-suffix="%">99.9%</span></div>
+            <div class="rb-stat-lbl">24/7 Cloud + PC Auto-Failover</div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ReactBits ScrollVelocity Dynamic Marquee -->
+    <div class="rb-velocity-band" aria-hidden="true">
+      <div class="rb-velocity-track" id="rb-velocity-track">
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+      </div>
+    </div>
 
     <!-- 3. Pure White Showcase Band (Exact Welcomer high-contrast light band!) -->
     <section class="white-band" id="showcase">
@@ -1757,7 +2057,55 @@
           </div>
         </div>
       </div>
+
+      <!-- ReactBits CountUp Performance Stats -->
+      <div class="container">
+        <div class="rb-stats-row">
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="48" data-rb-suffix=" kHz">48 kHz</span></div>
+            <div class="rb-stat-lbl">Fullband Studio Opus Audio</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="5" data-rb-suffix=" sec">5 sec</span></div>
+            <div class="rb-stat-lbl">RAM Jitter Cache · Zero Cuts</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="19" data-rb-suffix="+">19+</span></div>
+            <div class="rb-stat-lbl">Native Slash Commands</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="99.9" data-rb-decimals="1" data-rb-suffix="%">99.9%</span></div>
+            <div class="rb-stat-lbl">24/7 Cloud + PC Auto-Failover</div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ReactBits ScrollVelocity Dynamic Marquee -->
+    <div class="rb-velocity-band" aria-hidden="true">
+      <div class="rb-velocity-track" id="rb-velocity-track">
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+      </div>
+    </div>
 
     <!-- 4. Full-Bleed Royal Blue Feature Grid (Exact Welcomer #features band!) -->
     <section class="blue-band" id="features">
@@ -1817,7 +2165,55 @@
           </div>
         </div>
       </div>
+
+      <!-- ReactBits CountUp Performance Stats -->
+      <div class="container">
+        <div class="rb-stats-row">
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="48" data-rb-suffix=" kHz">48 kHz</span></div>
+            <div class="rb-stat-lbl">Fullband Studio Opus Audio</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="5" data-rb-suffix=" sec">5 sec</span></div>
+            <div class="rb-stat-lbl">RAM Jitter Cache · Zero Cuts</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="19" data-rb-suffix="+">19+</span></div>
+            <div class="rb-stat-lbl">Native Slash Commands</div>
+          </div>
+          <div class="rb-stat rb-spotlight">
+            <div class="rb-stat-val"><span data-rb-count="99.9" data-rb-decimals="1" data-rb-suffix="%">99.9%</span></div>
+            <div class="rb-stat-lbl">24/7 Cloud + PC Auto-Failover</div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ReactBits ScrollVelocity Dynamic Marquee -->
+    <div class="rb-velocity-band" aria-hidden="true">
+      <div class="rb-velocity-track" id="rb-velocity-track">
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+        <div class="rb-velocity-copy">
+          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
+          <span>Spotify Playlists</span><span class="v-dot"></span>
+          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
+          <span>Unified V2 Panel</span><span class="v-dot"></span>
+          <span>Solo MP3 Listening</span><span class="v-dot"></span>
+          <span>Auto Server Language</span><span class="v-dot"></span>
+          <span>Roast Mode</span><span class="v-dot"></span>
+          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
+        </div>
+      </div>
+    </div>
 
     <!-- 5. Interactive Slash Commands Band -->
     <section class="dark-band" id="commands">
@@ -1829,7 +2225,8 @@
           </div>
           <div class="cmd-controls">
             <input type="search" class="cmd-search" id="cmd-search" placeholder="Search commands (/solo, /roast...)" aria-label="Search slash commands" />
-            <div class="cmd-tabs" role="tablist" aria-label="Filter commands">
+            <div class="cmd-tabs" id="cmd-tabs" role="tablist" aria-label="Filter commands">
+              <span class="rb-pill-indicator" id="rb-pill-indicator" aria-hidden="true"></span>
               <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="music">Music</button>
               <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="chat">Chat &amp; Voice</button>
@@ -1874,6 +2271,31 @@
   </footer>
 
   <div class="rize-toast" id="rize-toast" role="status" aria-live="polite"></div>
+
+  <!-- ReactBits Floating Magnification Dock -->
+  <nav class="rb-dock-wrap" id="rb-dock-wrap" aria-label="Quick navigation dock">
+    <div class="rb-dock" id="rb-dock">
+      <a class="rb-dock-item" href="#" data-tip="Top" aria-label="Back to top">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      </a>
+      <a class="rb-dock-item" href="#showcase" data-tip="Music & Chat" aria-label="Showcase">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </a>
+      <a class="rb-dock-item" href="#features" data-tip="Features" aria-label="Features">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </a>
+      <a class="rb-dock-item" href="#commands" data-tip="Commands" aria-label="Slash Commands">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </a>
+      <a class="rb-dock-item" href="dashboard.html" data-tip="Dashboard" aria-label="Admin Dashboard">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg>
+      </a>
+      <span class="rb-dock-sep" aria-hidden="true"></span>
+      <a class="rb-dock-item is-primary" href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" data-tip="Invite Rize" aria-label="Invite Rize">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </a>
+    </div>
+  </nav>
 
   <script>
     // Navbar Popover (Welcomer HeadlessUI-style click toggle + Escape/outside close)
@@ -2583,6 +3005,181 @@
           });
         }
         if (!rafId) rafId = requestAnimationFrame(tick);
+      }, { passive: true });
+    })();
+
+    // 8. ReactBits RotatingText — Smooth vertical-flip Hero capability pill
+    (function initRotatingText() {
+      const el = document.getElementById("rb-rotator-text");
+      if (!el || reduceMotion) return;
+      const phrases = [
+        "48 kHz Music",
+        "Spotify Playlists",
+        "YouTube Mixes",
+        "Natural AI Chat",
+        "Roast Mode",
+        "Quiet Auto-Mod",
+      ];
+      let pIdx = 0;
+      setInterval(() => {
+        el.classList.add("is-exit");
+        setTimeout(() => {
+          pIdx = (pIdx + 1) % phrases.length;
+          el.textContent = phrases[pIdx];
+          el.classList.remove("is-exit");
+          el.classList.add("is-enter");
+          void el.offsetWidth;
+          el.classList.remove("is-enter");
+        }, 320);
+      }, 2400);
+    })();
+
+    // 9. ReactBits CountUp — Animated stats counter on viewport entry
+    (function initCountUp() {
+      const els = document.querySelectorAll("[data-rb-count]");
+      if (!els.length) return;
+      function animateNum(el) {
+        const target = parseFloat(el.getAttribute("data-rb-count")) || 0;
+        const decimals = parseInt(el.getAttribute("data-rb-decimals") || "0", 10);
+        const suffix = el.getAttribute("data-rb-suffix") || "";
+        if (reduceMotion) {
+          el.textContent = target.toFixed(decimals) + suffix;
+          return;
+        }
+        const dur = 1150;
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const ease = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+          el.textContent = (target * ease).toFixed(decimals) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              animateNum(e.target);
+              cio.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        els.forEach((el) => cio.observe(el));
+      } else {
+        els.forEach(animateNum);
+      }
+    })();
+
+    // 10. ReactBits ScrollVelocity — Velocity-reactive marquee strip
+    (function initScrollVelocity() {
+      const track = document.getElementById("rb-velocity-track");
+      if (!track || reduceMotion) return;
+      let offset = 0;
+      let baseSpeed = 0.55;
+      let boost = 0;
+      let lastY = window.scrollY;
+      let running = true;
+      let rafId = 0;
+
+      window.addEventListener("scroll", () => {
+        const dy = window.scrollY - lastY;
+        lastY = window.scrollY;
+        boost = Math.max(-7, Math.min(7, boost + dy * 0.12));
+      }, { passive: true });
+
+      function step() {
+        if (!running) { rafId = 0; return; }
+        const copyW = track.firstElementChild ? track.firstElementChild.offsetWidth : 1000;
+        offset -= (baseSpeed + boost);
+        boost *= 0.92;
+        if (Math.abs(boost) < 0.02) boost = 0;
+        if (copyW > 0) {
+          offset = ((offset % copyW) + copyW) % copyW - copyW;
+        }
+        track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
+        rafId = requestAnimationFrame(step);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const vio = new IntersectionObserver((entries) => {
+          running = entries[0].isIntersecting;
+          if (running && !rafId) rafId = requestAnimationFrame(step);
+        }, { threshold: 0.01 });
+        vio.observe(track.parentElement);
+      }
+      rafId = requestAnimationFrame(step);
+    })();
+
+    // 11. ReactBits PillNav — Gliding sapphire indicator on Slash Command tabs
+    (function initPillNav() {
+      const container = document.getElementById("cmd-tabs");
+      const pill = document.getElementById("rb-pill-indicator");
+      if (!container || !pill) return;
+      function movePill(btn) {
+        if (!btn) return;
+        const cRect = container.getBoundingClientRect();
+        const bRect = btn.getBoundingClientRect();
+        pill.style.width = `${bRect.width}px`;
+        pill.style.transform = `translate3d(${bRect.left - cRect.left}px, 0, 0)`;
+      }
+      const activeBtn = container.querySelector('.tab-btn[aria-selected="true"]');
+      requestAnimationFrame(() => movePill(activeBtn));
+      window.addEventListener("resize", () => movePill(container.querySelector('.tab-btn[aria-selected="true"]')), { passive: true });
+      container.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => movePill(btn));
+      });
+    })();
+
+    // 12. ReactBits MagicBento — Click-wave ripple on Feature Tiles & Command Cards
+    (function initMagicBentoRipples() {
+      if (reduceMotion) return;
+      document.addEventListener("pointerdown", (e) => {
+        const card = e.target.closest(".feature-tile, .cmd-card, .rb-stat");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 1.45;
+        const r = document.createElement("span");
+        r.className = "rb-ripple";
+        r.style.width = `${size}px`;
+        r.style.height = `${size}px`;
+        r.style.left = `${e.clientX - rect.left}px`;
+        r.style.top = `${e.clientY - rect.top}px`;
+        card.appendChild(r);
+        r.addEventListener("animationend", () => r.remove(), { once: true });
+      }, { passive: true });
+    })();
+
+    // 13. ReactBits Dock — Floating macOS magnification dock on scroll
+    (function initDock() {
+      const wrap = document.getElementById("rb-dock-wrap");
+      const dock = document.getElementById("rb-dock");
+      if (!wrap || !dock || reduceMotion) return;
+      const items = Array.from(dock.querySelectorAll(".rb-dock-item"));
+
+      function updateVisibility() {
+        wrap.classList.toggle("is-shown", window.scrollY > 340);
+      }
+      updateVisibility();
+      window.addEventListener("scroll", updateVisibility, { passive: true });
+
+      if (!finePointer) return;
+      dock.addEventListener("pointermove", (e) => {
+        items.forEach((item) => {
+          const rect = item.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const dist = Math.abs(e.clientX - cx);
+          const influence = Math.max(0, 1 - dist / 115);
+          const scale = 1 + influence * influence * 0.42;
+          const lift = influence * influence * -6;
+          item.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        });
+      }, { passive: true });
+
+      dock.addEventListener("pointerleave", () => {
+        items.forEach((item) => {
+          item.style.transform = "translateY(0) scale(1)";
+        });
       }, { passive: true });
     })();
   </script>
