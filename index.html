@@ -1831,40 +1831,6 @@
       color: var(--ink-muted);
     }
 
-    /* 10. ScrollVelocity Dynamic Marquee Band */
-    .rb-velocity-band {
-      background: #090C12;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 1.05rem 0;
-      overflow: hidden;
-      user-select: none;
-    }
-    .rb-velocity-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-    }
-    .rb-velocity-copy {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      padding-right: 2rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #94A3B8;
-      white-space: nowrap;
-    }
-    .rb-velocity-copy .v-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
-    }
-
     /* 11. MagicBento Click-Wave Ripple */
     @keyframes rbBentoRipple {
       0% { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
@@ -2225,32 +2191,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ReactBits ScrollVelocity Dynamic Marquee -->
-    <div class="rb-velocity-band" aria-hidden="true">
-      <div class="rb-velocity-track" id="rb-velocity-track">
-        <div class="rb-velocity-copy">
-          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
-          <span>Spotify Playlists</span><span class="v-dot"></span>
-          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
-          <span>Unified V2 Panel</span><span class="v-dot"></span>
-          <span>Solo MP3 Listening</span><span class="v-dot"></span>
-          <span>Auto Server Language</span><span class="v-dot"></span>
-          <span>Roast Mode</span><span class="v-dot"></span>
-          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
-        </div>
-        <div class="rb-velocity-copy">
-          <span>48 kHz Fullband Opus</span><span class="v-dot"></span>
-          <span>Spotify Playlists</span><span class="v-dot"></span>
-          <span>YouTube Radio Mixes</span><span class="v-dot"></span>
-          <span>Unified V2 Panel</span><span class="v-dot"></span>
-          <span>Solo MP3 Listening</span><span class="v-dot"></span>
-          <span>Auto Server Language</span><span class="v-dot"></span>
-          <span>Roast Mode</span><span class="v-dot"></span>
-          <span>Quiet Auto-Mod</span><span class="v-dot"></span>
-        </div>
-      </div>
-    </div>
 
     <!-- 3. Pure White Showcase Band -->
     <section class="white-band" id="showcase">
@@ -3417,46 +3357,6 @@
       } else {
         els.forEach(animateNum);
       }
-    })();
-
-    // 10. ReactBits ScrollVelocity — Velocity-reactive marquee strip
-    (function initScrollVelocity() {
-      const track = document.getElementById("rb-velocity-track");
-      if (!track || reduceMotion) return;
-      let offset = 0;
-      let baseSpeed = 0.55;
-      let boost = 0;
-      let lastY = window.scrollY;
-      let running = true;
-      let rafId = 0;
-
-      window.addEventListener("scroll", () => {
-        const dy = window.scrollY - lastY;
-        lastY = window.scrollY;
-        boost = Math.max(-7, Math.min(7, boost + dy * 0.12));
-      }, { passive: true });
-
-      function step() {
-        if (!running) { rafId = 0; return; }
-        const copyW = track.firstElementChild ? track.firstElementChild.offsetWidth : 1000;
-        offset -= (baseSpeed + boost);
-        boost *= 0.92;
-        if (Math.abs(boost) < 0.02) boost = 0;
-        if (copyW > 0) {
-          offset = ((offset % copyW) + copyW) % copyW - copyW;
-        }
-        track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
-        rafId = requestAnimationFrame(step);
-      }
-
-      if ("IntersectionObserver" in window) {
-        const vio = new IntersectionObserver((entries) => {
-          running = entries[0].isIntersecting;
-          if (running && !rafId) rafId = requestAnimationFrame(step);
-        }, { threshold: 0.01 });
-        vio.observe(track.parentElement);
-      }
-      rafId = requestAnimationFrame(step);
     })();
 
     // 11. ReactBits PillNav — Gliding sapphire indicator on Slash Command tabs
