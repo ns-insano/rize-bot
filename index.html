@@ -12,23 +12,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #3B6BFF;
-      --primary-dark: #2555E6;
-      --primary-light: #527DFF;
+      --primary: #2F5FF5;
+      --primary-dark: #234CD4;
+      --primary-light: #60A5FA;
       --bg-dark: #0D1017;
       --bg-nav: #090C12;
       --bg-elev: #151A24;
       --bg-light: #FFFFFF;
-      --border-dark: #222938;
+      --border-dark: #2B3447;
       --ink-white: #FFFFFF;
       --ink-light: #F3F4F6;
-      --ink-muted: #9CA3AF;
+      --ink-muted: #A3ADBE;
       --ink-dark: #111827;
       --ink-dark-sec: #374151;
       --discord-bg: #313338;
       --discord-embed: #2B2D31;
       --discord-text: #DBDEE1;
-      --discord-muted: #949BA4;
+      --discord-muted: #A3AAB5;
       --discord-blurple: #5865F2;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-press: cubic-bezier(0.2, 0, 0, 1);
@@ -70,8 +70,24 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid #93C5FD;
       outline-offset: 2px;
+    }
+
+    .white-band :focus-visible {
+      outline-color: #1D4ED8;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     img {
@@ -166,7 +182,7 @@
     }
 
     .nav-link.is-accent {
-      color: var(--primary);
+      color: var(--primary-light);
       font-weight: 600;
     }
 
@@ -359,14 +375,14 @@
     .popover-meta {
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.74rem;
-      color: #6B768B;
+      color: #8E9AAF;
       white-space: nowrap;
       flex-shrink: 0;
       transition: color 160ms ease;
     }
 
     .popover-item.is-focused .popover-meta {
-      color: #A5B4CF;
+      color: #CBD5E1;
     }
 
     .popover-foot {
@@ -927,9 +943,20 @@
     }
 
     .d-queue-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      text-align: left;
       cursor: pointer;
       border-radius: 4px;
       padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
       transition: background-color 120ms ease;
     }
 
@@ -1526,7 +1553,7 @@
 
     @media (hover: hover) {
       .feature-tile:hover {
-        background: var(--primary-light);
+        background: var(--primary-dark);
         transform: translateY(-2px);
       }
       .cmd-card:hover {
@@ -2225,19 +2252,19 @@
       </div>
     </div>
 
-    <!-- 3. Pure White Showcase Band (Exact Welcomer high-contrast light band!) -->
+    <!-- 3. Pure White Showcase Band -->
     <section class="white-band" id="showcase">
       <div class="container">
         <div class="white-intro">
-          <h2>Elevate Your Server Experience</h2>
-          <p>Everything your voice channels and text chats need — permanent music controls, real conversation, and automatic protection without bloated dashboards.</p>
+          <h2>Built for Voice Channels and Active Chats</h2>
+          <p>Permanent music controls, natural server chat, and quiet auto-mod without bloated dashboards.</p>
         </div>
 
         <div class="preview-row">
           <div class="preview-copy">
-            <h3>Instant YouTube, Mix &amp; Spotify Playback</h3>
+            <h3>YouTube, Mix &amp; Spotify Playback</h3>
             <p>
-              Drop any YouTube video, YouTube Mix, Spotify track, album, or playlist directly into your music channel. Rize starts track one immediately, queues the rest, caps volume at 100% so audio never clips, and resumes at the exact second after reconnects.
+              Paste any YouTube video, YouTube Mix, or Spotify track, album, or playlist directly into your music channel. Rize starts the first song right away, queues the rest, caps volume at 100% to stop clipping, and resumes at the exact second after reconnects.
             </p>
           </div>
           <div class="discord-window">
@@ -2450,10 +2477,11 @@
         <div class="cmd-header">
           <div>
             <h2>Slash Commands</h2>
-            <p>Click any command to copy it straight to your clipboard.</p>
+            <p>Select any command to copy it to your clipboard.</p>
           </div>
           <div class="cmd-controls">
-            <input type="search" class="cmd-search" id="cmd-search" placeholder="Search commands (/solo, /roast...)" aria-label="Search slash commands" />
+            <label for="cmd-search" class="sr-only">Search slash commands</label>
+            <input type="search" class="cmd-search" id="cmd-search" placeholder="Search commands (/solo, /roast...)" />
             <div class="cmd-tabs" id="cmd-tabs" role="tablist" aria-label="Filter commands">
               <span class="rb-pill-indicator" id="rb-pill-indicator" aria-hidden="true"></span>
               <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="all">All</button>
@@ -2467,14 +2495,14 @@
       </div>
     </section>
 
-    <!-- 6. Pre-Footer CTA Band (Exact Welcomer 2-line split!) -->
+    <!-- 6. Pre-Footer CTA Band -->
     <section class="cta-band">
       <div class="container cta-box">
         <h2>
-          <span data-rb-blur="scroll">Ready to get started?</span>
-          <span class="accent-line rb-shiny" style="--shiny-base:#60A5FA;">Invite Rize today, it's free.</span>
+          <span data-rb-blur="scroll">Add Rize to your server</span>
+          <span class="accent-line rb-shiny" style="--shiny-base:#60A5FA;">Free to invite, ready in seconds.</span>
         </h2>
-        <p>Add Rize to your Discord server in seconds, join a voice channel, and run /panel or /play.</p>
+        <p>Join a voice channel and run /panel or /play to start listening.</p>
         <a
           class="cta-button rb-star-border rb-magnet"
           href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
@@ -2765,10 +2793,10 @@
       btnLoop.setAttribute("aria-pressed", String(loopOn));
 
       elQueue.innerHTML = TRACKS.map((t, i) => `
-        <div class="d-queue-row" data-track-idx="${i}">
+        <button type="button" class="d-queue-row" data-track-idx="${i}">
           <span>${i === idx && playing ? "Now:" : i + 1 + "."} ${t.title} — ${t.artist}</span>
           <span>${t.dur}</span>
-        </div>
+        </button>
       `).join("");
       elQueue.querySelectorAll(".d-queue-row").forEach((row) => {
         row.addEventListener("click", (ev) => {
@@ -2829,7 +2857,29 @@
         if (!volDrop.contains(e.target)) closeVolMenu();
       });
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeVolMenu();
+        if (e.key === "Escape" && volDrop.classList.contains("open")) {
+          closeVolMenu();
+          volTrigger.focus();
+        }
+      });
+      volDrop.addEventListener("keydown", (e) => {
+        const list = Array.from(volOpts);
+        const cur = list.indexOf(document.activeElement);
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (!volDrop.classList.contains("open")) {
+            volDrop.classList.add("open");
+            volTrigger.setAttribute("aria-expanded", "true");
+            list[0]?.focus();
+          } else {
+            list[(cur + 1) % list.length]?.focus();
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (volDrop.classList.contains("open")) {
+            list[(cur - 1 + list.length) % list.length]?.focus();
+          }
+        }
       });
     }
     btnLoop.addEventListener("click", () => {
@@ -2947,11 +2997,27 @@
     if (cmdSearch) {
       cmdSearch.addEventListener("input", () => renderCmds(activeCat));
     }
-    tabs.forEach(t => t.addEventListener("click", () => {
-      tabs.forEach(b => b.setAttribute("aria-selected", "false"));
-      t.setAttribute("aria-selected", "true");
-      renderCmds(t.getAttribute("data-cat"));
-    }));
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => {
+        tabs.forEach(b => b.setAttribute("aria-selected", "false"));
+        t.setAttribute("aria-selected", "true");
+        renderCmds(t.getAttribute("data-cat"));
+      });
+      t.addEventListener("keydown", (e) => {
+        const arr = Array.from(tabs);
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = arr[(i + 1) % arr.length];
+          next.focus();
+          next.click();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = arr[(i - 1 + arr.length) % arr.length];
+          prev.focus();
+          prev.click();
+        }
+      });
+    });
     renderCmds("all");
 
     // 60fps Scroll Progress Bar + Staggered IntersectionObserver Choreography
