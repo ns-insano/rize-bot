@@ -193,21 +193,26 @@
       transform: rotate(180deg);
     }
 
-    /* Welcomer-style Two-Stage Popover Panel with smooth open/close spring animation */
+    /* ReactBits Presets-Style Frosted Glass Popover + Gliding Spring Focus Box */
     .popover-panel {
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + 12px);
       left: 0;
-      width: min(460px, 90vw);
-      background: var(--bg-nav);
-      border: 1px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 0.75rem;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.6);
+      width: min(490px, 92vw);
+      background: rgba(10, 14, 24, 0.82);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transform-origin: top left;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(-10px) scale(0.95);
+      transform: translateY(-10px) scale(0.96);
       pointer-events: none;
       transition:
         opacity 170ms cubic-bezier(0.4, 0, 1, 1),
@@ -222,75 +227,166 @@
       pointer-events: auto;
       transition:
         opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
         visibility 0ms linear 0ms;
     }
 
+    .popover-head {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #8A94A6;
+      padding: 0.72rem 1rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .popover-list {
+      position: relative;
+      padding: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Gliding ReactBits Glass Focus Box (follows hovered row with spring physics) */
+    .popover-glide {
+      position: absolute;
+      left: 0.55rem;
+      right: 0.55rem;
+      top: 0;
+      height: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition:
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease;
+      will-change: transform, height;
+    }
+
     .popover-panel .popover-item {
+      position: relative;
+      z-index: 1;
       opacity: 0;
       transform: translateY(-4px);
       transition:
-        opacity 160ms ease,
-        transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 140ms ease;
+        opacity 180ms ease,
+        transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        color 140ms ease;
     }
 
     .popover-panel.open .popover-item {
       opacity: 1;
       transform: translateY(0);
     }
-    .popover-panel.open .popover-item:nth-child(1) { transition-delay: 25ms; }
-    .popover-panel.open .popover-item:nth-child(2) { transition-delay: 55ms; }
-    .popover-panel.open .popover-item:nth-child(3) { transition-delay: 85ms; }
-    .popover-panel.open .popover-item:nth-child(4) { transition-delay: 115ms; }
+    .popover-panel.open .popover-item:nth-child(2) { transition-delay: 25ms; }
+    .popover-panel.open .popover-item:nth-child(3) { transition-delay: 55ms; }
+    .popover-panel.open .popover-item:nth-child(4) { transition-delay: 85ms; }
+    .popover-panel.open .popover-item:nth-child(5) { transition-delay: 115ms; }
 
     .popover-item {
       display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 0.75rem;
-      border-radius: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
       text-decoration: none;
       color: var(--ink-white);
-      transition: background-color 140ms ease, transform 100ms var(--ease-press);
+      transition: transform 100ms var(--ease-press);
     }
 
     .popover-item:active {
-      transform: scale(0.985);
+      transform: scale(0.988);
+    }
+
+    .popover-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
     }
 
     .popover-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 6px;
-      background: #232A38;
-      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #CBD5E1;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: background-color 140ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
-    @media (hover: hover) {
-      .popover-item:hover {
-        background: var(--bg-dark);
-      }
-      .popover-item:hover .popover-icon {
-        background: var(--primary);
-      }
+    .popover-item.is-focused .popover-icon {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: #FFFFFF;
     }
 
     .popover-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--ink-white);
+      color: #D1D5DB;
+      transition: color 140ms ease;
+    }
+
+    .popover-item.is-focused .popover-title {
+      color: #FFFFFF;
     }
 
     .popover-desc {
-      font-size: 0.82rem;
-      color: #D1D5DB;
+      font-size: 0.77rem;
+      color: #8A94A6;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 245px;
+    }
+
+    .popover-meta {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.74rem;
+      color: #6B768B;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms ease;
+    }
+
+    .popover-item.is-focused .popover-meta {
+      color: #A5B4CF;
+    }
+
+    .popover-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.05rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #9CA3AF;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    @media (hover: hover) {
+      .popover-foot:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: #FFFFFF;
+      }
     }
 
     .nav-right {
@@ -1887,41 +1983,61 @@
           </button>
 
           <div class="popover-panel" id="help-popover" role="region" aria-label="Resources menu">
-            <a class="popover-item" href="#showcase">
-              <span class="popover-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-              </span>
-              <span>
-                <div class="popover-title">Voice Music &amp; Playlists</div>
-                <div class="popover-desc">48 kHz Opus audio for YouTube, Mixes, and Spotify links.</div>
-              </span>
-            </a>
-            <a class="popover-item" href="#features">
-              <span class="popover-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </span>
-              <span>
-                <div class="popover-title">All Features</div>
-                <div class="popover-desc">Explore music controls, chat, Roast Mode, and Auto-Mod.</div>
-              </span>
-            </a>
-            <a class="popover-item" href="#commands">
-              <span class="popover-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              </span>
-              <span>
-                <div class="popover-title">Slash Commands</div>
-                <div class="popover-desc">Browse and copy every native Discord slash command.</div>
-              </span>
-            </a>
-            <a class="popover-item" href="terms.html">
-              <span class="popover-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </span>
-              <span>
-                <div class="popover-title">Terms &amp; Privacy</div>
-                <div class="popover-desc">Read Rize's Terms of Service and Privacy Policy.</div>
-              </span>
+            <div class="popover-head">Resources</div>
+            <div class="popover-list" id="popover-list">
+              <div class="popover-glide" id="popover-glide" aria-hidden="true"></div>
+              <a class="popover-item is-focused" href="#showcase">
+                <span class="popover-item-left">
+                  <span class="popover-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </span>
+                  <span>
+                    <div class="popover-title">Voice Music &amp; Playlists</div>
+                    <div class="popover-desc">YouTube, Radio Mixes, and Spotify</div>
+                  </span>
+                </span>
+                <span class="popover-meta">48 kHz · opus</span>
+              </a>
+              <a class="popover-item" href="#features">
+                <span class="popover-item-left">
+                  <span class="popover-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </span>
+                  <span>
+                    <div class="popover-title">All Features</div>
+                    <div class="popover-desc">Music panel, AI chat, Roast &amp; Auto-Mod</div>
+                  </span>
+                </span>
+                <span class="popover-meta">12 modules</span>
+              </a>
+              <a class="popover-item" href="#commands">
+                <span class="popover-item-left">
+                  <span class="popover-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  </span>
+                  <span>
+                    <div class="popover-title">Slash Commands</div>
+                    <div class="popover-desc">Browse &amp; copy native Discord commands</div>
+                  </span>
+                </span>
+                <span class="popover-meta">19 commands</span>
+              </a>
+              <a class="popover-item" href="terms.html">
+                <span class="popover-item-left">
+                  <span class="popover-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <span>
+                    <div class="popover-title">Terms &amp; Privacy</div>
+                    <div class="popover-desc">Service terms &amp; data policy</div>
+                  </span>
+                </span>
+                <span class="popover-meta">policy · v2</span>
+              </a>
+            </div>
+            <a class="popover-foot" href="dashboard.html">
+              <span>Open Admin Dashboard</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
 
@@ -2411,13 +2527,35 @@
   </nav>
 
   <script>
-    // Navbar Popover (Welcomer HeadlessUI-style click toggle + Escape/outside close)
+    // Navbar Popover (ReactBits Presets-style frosted glass + gliding spring focus box)
     const helpBtn = document.getElementById("help-trigger");
     const helpPop = document.getElementById("help-popover");
+    const popList = document.getElementById("popover-list");
+    const popGlide = document.getElementById("popover-glide");
+    const popItems = helpPop ? Array.from(helpPop.querySelectorAll(".popover-item")) : [];
+
+    function movePopGlide(item) {
+      if (!popList || !popGlide || !item) return;
+      popItems.forEach((el) => el.classList.toggle("is-focused", el === item));
+      const y = item.offsetTop;
+      const h = item.offsetHeight;
+      popGlide.style.height = `${h}px`;
+      popGlide.style.transform = `translate3d(0, ${y}px, 0)`;
+      popGlide.style.opacity = "1";
+    }
+
+    popItems.forEach((item) => {
+      item.addEventListener("pointerenter", () => movePopGlide(item));
+      item.addEventListener("focus", () => movePopGlide(item));
+    });
+
     helpBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const open = helpPop.classList.toggle("open");
       helpBtn.setAttribute("aria-expanded", String(open));
+      if (open && popItems.length) {
+        requestAnimationFrame(() => movePopGlide(popItems[0]));
+      }
     });
     document.addEventListener("click", (e) => {
       if (!helpPop.contains(e.target) && e.target !== helpBtn) {
