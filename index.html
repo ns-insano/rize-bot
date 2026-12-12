@@ -412,13 +412,27 @@
       font-size: 0.95rem;
     }
 
-    /* 2. Hero Band (Exact Welcomer 2-col dark band + gradient Montserrat 900 H1) */
+    /* 2. Hero Band (Exact Welcomer 2-col dark band + ReactBits Aurora canvas) */
     .hero-band {
+      position: relative;
+      overflow: hidden;
       background: var(--bg-dark);
       padding: clamp(3.5rem, 8vw, 7.5rem) 0;
     }
 
+    .rb-aurora-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+    }
+
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
       gap: clamp(2.5rem, 5vw, 4rem);
@@ -1305,10 +1319,192 @@
       }
     }
 
+    /* =========================================================================
+       ReactBits Curated Motion Suite (reactbits.dev — 60fps Vanilla Port)
+       Aurora · BlurText · ShinyText · SpotlightCard · TiltedCard + Glare
+       Magnet · StarBorder · ClickSpark · DecryptedText
+       ========================================================================= */
+
+    /* 1. ClickSpark full-viewport canvas */
+    .rb-spark-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* 2. BlurText (Word-by-word blur -> sharp focus) */
+    .rb-blur-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(14px);
+      transition:
+        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--rb-delay, 0ms);
+      will-change: opacity, filter, transform;
+    }
+    .rb-blur-ready .rb-blur-word {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0);
+      will-change: auto;
+    }
+    .hero-title .rb-blur-word {
+      background: linear-gradient(135deg, #3B6BFF 0%, #7DD3FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3. ShinyText (Subtle metallic sheen sweep) */
+    @keyframes rbShinySweep {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
+    }
+    .rb-shiny {
+      background-image: linear-gradient(
+        115deg,
+        var(--shiny-base, #60A5FA) 35%,
+        #FFFFFF 50%,
+        var(--shiny-base, #60A5FA) 65%
+      );
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: rbShinySweep 4.6s linear infinite;
+    }
+
+    /* 4. SpotlightCard (Cursor-tracking radial spotlight) */
+    .rb-spotlight {
+      position: relative;
+      overflow: hidden;
+      --spot-x: 50%;
+      --spot-y: 50%;
+      --spot-alpha: 0;
+    }
+    .rb-spotlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--spot-alpha);
+      background: radial-gradient(
+        300px circle at var(--spot-x) var(--spot-y),
+        var(--spot-color, rgba(59, 107, 255, 0.22)),
+        transparent 70%
+      );
+      transition: opacity 260ms ease;
+    }
+    .rb-spotlight > * {
+      position: relative;
+      z-index: 2;
+    }
+    .feature-tile.rb-spotlight {
+      --spot-color: rgba(255, 255, 255, 0.22);
+    }
+    .cmd-card.rb-spotlight {
+      --spot-color: rgba(59, 107, 255, 0.24);
+    }
+    .discord-window.rb-spotlight {
+      --spot-color: rgba(96, 165, 250, 0.16);
+    }
+
+    /* 5. TiltedCard + GlareHover (Hero live Discord panel) */
+    .rb-tilt-wrap {
+      perspective: 1100px;
+    }
+    .rb-tilt-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+      will-change: transform;
+    }
+    .rb-tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: var(--glare-alpha, 0);
+      background: radial-gradient(
+        380px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.11),
+        transparent 62%
+      );
+      transition: opacity 260ms ease;
+    }
+
+    /* 6. StarBorder (Orbiting sapphire/white light comet on primary CTAs) */
+    @keyframes rbStarSpin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .rb-star-border {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .rb-star-border::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240%;
+      height: 240%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 295deg,
+        rgba(125, 211, 252, 0.85) 335deg,
+        #FFFFFF 352deg,
+        transparent 360deg
+      );
+      animation: rbStarSpin 3.8s linear infinite;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .rb-star-border::after {
+      content: "";
+      position: absolute;
+      inset: 1.5px;
+      border-radius: 5px;
+      background: var(--primary);
+      transition: background-color 140ms ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .rb-star-border:hover::after {
+        background: var(--primary-dark);
+      }
+    }
+
+    /* 7. Magnet smooth spring */
+    .rb-magnet {
+      transition:
+        background-color 140ms ease,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 180ms ease;
+      will-change: transform;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scroll-progress { display: none; }
+      .scroll-progress, .rb-aurora-canvas, .rb-spark-canvas { display: none !important; }
       .hero-beat-1, .hero-beat-2, .hero-beat-3, .hero-panel-in, .is-swapping { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+      .rb-blur-word { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+      .rb-shiny { animation: none !important; color: var(--shiny-base, #60A5FA) !important; background: none !important; }
+      .rb-star-border::before { display: none !important; }
+      .rb-tilt-card, .rb-magnet { transform: none !important; }
       .aos { opacity: 1 !important; transform: none !important; transition: none !important; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
@@ -1316,6 +1512,7 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas class="rb-spark-canvas" id="rb-spark-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- 1. Navbar -->
@@ -1415,15 +1612,16 @@
   <main id="main">
     <!-- 2. Dark Hero Band -->
     <section class="hero-band">
+      <canvas class="rb-aurora-canvas" id="rb-aurora-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-title hero-beat-1">Built for<br />your Discord<br />server.</h1>
+          <h1 class="hero-title" data-rb-blur="hero">Built for<br />your Discord<br />server.</h1>
           <p class="hero-subtitle hero-beat-2">
             <b>48 kHz Fullband voice music</b> for YouTube, Mixes, and Spotify playlists, paired with natural server chat, Roast Mode, and quiet moderation.
           </p>
           <div class="hero-buttons hero-beat-3">
             <a
-              class="hero-btn-primary"
+              class="hero-btn-primary rb-star-border rb-magnet"
               href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
               target="_blank"
               rel="noopener noreferrer"
@@ -1433,7 +1631,8 @@
         </div>
 
         <!-- Authentic Discord Message + Live Interactive Music Panel -->
-        <div class="discord-window hero-panel-in" aria-label="Live Discord Rize music panel preview">
+        <div class="rb-tilt-wrap hero-panel-in">
+        <div class="discord-window rb-tilt-card rb-spotlight" id="hero-tilt-card" aria-label="Live Discord Rize music panel preview">
           <div class="discord-msg">
             <img class="discord-avatar" src="assets/rize_discord_avatar.png" alt="Rize bot avatar" width="40" height="40" />
             <div class="discord-body">
@@ -1443,7 +1642,7 @@
                 <span class="discord-time">Today at 22:15</span>
                 <span class="eq-pill" id="eq-pill">
                   <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span id="eq-label">Live · 48 kHz</span>
+                  <span id="eq-label" class="rb-shiny" style="--shiny-base:#93C5FD;">Live · 48 kHz</span>
                 </span>
               </div>
 
@@ -1492,6 +1691,7 @@
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -1645,12 +1845,12 @@
     <section class="cta-band">
       <div class="container cta-box">
         <h2>
-          Ready to get started?
-          <span class="accent-line">Invite Rize today, it's free.</span>
+          <span data-rb-blur="scroll">Ready to get started?</span>
+          <span class="accent-line rb-shiny" style="--shiny-base:#60A5FA;">Invite Rize today, it's free.</span>
         </h2>
         <p>Add Rize to your Discord server in seconds, join a voice channel, and run /panel or /play.</p>
         <a
-          class="cta-button"
+          class="cta-button rb-star-border rb-magnet"
           href="https://discord.com/oauth2/authorize?client_id=1574529385392767078&permissions=1099816889360&integration_type=0&scope=bot+applications.commands"
           target="_blank"
           rel="noopener noreferrer"
@@ -2095,6 +2295,296 @@
     } else {
       aosTargets.forEach((el) => el.classList.add("in-view"));
     }
+
+    // =========================================================================
+    // ReactBits Curated Engine (Aurora · BlurText · Spotlight · TiltedCard
+    //                           Magnet · ClickSpark · DecryptedText)
+    // =========================================================================
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    // 1. ReactBits BlurText — Word-by-word blur-to-focus on Hero & Section Titles
+    (function initBlurText() {
+      const blurTargets = [
+        ...document.querySelectorAll("[data-rb-blur]"),
+        ...document.querySelectorAll(".white-intro h2, .blue-head h2, .cmd-header h2"),
+      ];
+      blurTargets.forEach((el) => {
+        const isHero = el.getAttribute("data-rb-blur") === "hero";
+        // Preserve <br> tags while wrapping each word cleanly
+        const nodes = Array.from(el.childNodes);
+        el.innerHTML = "";
+        let wordIdx = 0;
+        nodes.forEach((node) => {
+          if (node.nodeType === 3) {
+            const parts = node.textContent.split(/(\s+)/);
+            parts.forEach((part) => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                el.appendChild(document.createTextNode(part));
+              } else {
+                const span = document.createElement("span");
+                span.className = "rb-blur-word";
+                span.textContent = part;
+                span.style.setProperty("--rb-delay", `${wordIdx * (isHero ? 65 : 48)}ms`);
+                wordIdx += 1;
+                el.appendChild(span);
+              }
+            });
+          } else {
+            el.appendChild(node.cloneNode(true));
+          }
+        });
+
+        if (reduceMotion) {
+          el.classList.add("rb-blur-ready");
+        } else if (isHero) {
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("rb-blur-ready")));
+        } else if ("IntersectionObserver" in window) {
+          const bio = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                el.classList.add("rb-blur-ready");
+                bio.unobserve(el);
+              }
+            });
+          }, { threshold: 0.25 });
+          bio.observe(el);
+        } else {
+          el.classList.add("rb-blur-ready");
+        }
+      });
+    })();
+
+    // 2. ReactBits Aurora — Fluid Sapphire/Indigo Northern-Lights Hero Canvas
+    (function initAurora() {
+      const canvas = document.getElementById("rb-aurora-canvas");
+      if (!canvas || reduceMotion) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0, h = 0, rafId = 0, running = true;
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        w = canvas.width = Math.max(320, Math.floor(rect.width * 0.5));
+        h = canvas.height = Math.max(200, Math.floor(rect.height * 0.5));
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const bands = [
+        { cx: 0.22, cy: 0.25, rx: 0.52, ry: 0.42, speed: 0.00045, phase: 0.0, color: "rgba(59, 107, 255, 0.46)" },
+        { cx: 0.78, cy: 0.30, rx: 0.48, ry: 0.38, speed: 0.00038, phase: 2.1, color: "rgba(125, 211, 252, 0.28)" },
+        { cx: 0.50, cy: 0.72, rx: 0.56, ry: 0.36, speed: 0.00032, phase: 4.2, color: "rgba(37, 85, 230, 0.34)" },
+      ];
+
+      function draw(ts) {
+        if (!running) { rafId = 0; return; }
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < bands.length; i++) {
+          const b = bands[i];
+          const t = ts * b.speed + b.phase;
+          const x = (b.cx + Math.sin(t) * 0.14) * w;
+          const y = (b.cy + Math.cos(t * 0.85) * 0.12) * h;
+          const r = Math.max(w * b.rx, h * b.ry);
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, b.color);
+          g.addColorStop(1, "rgba(13, 16, 23, 0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.globalCompositeOperation = "source-over";
+        rafId = requestAnimationFrame(draw);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const aio = new IntersectionObserver((entries) => {
+          running = entries[0].isIntersecting;
+          if (running && !rafId) rafId = requestAnimationFrame(draw);
+        }, { threshold: 0.01 });
+        aio.observe(canvas.parentElement);
+      }
+      rafId = requestAnimationFrame(draw);
+    })();
+
+    // 3. ReactBits SpotlightCard — Cursor-tracking radial glow on cards
+    function attachSpotlights(root = document) {
+      if (!finePointer || reduceMotion) return;
+      root.querySelectorAll(".feature-tile, .cmd-card, .discord-window").forEach((card) => {
+        if (card.dataset.rbSpot) return;
+        card.dataset.rbSpot = "1";
+        card.classList.add("rb-spotlight");
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+          card.style.setProperty("--spot-alpha", "1");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--spot-alpha", "0");
+        }, { passive: true });
+      });
+    }
+    attachSpotlights(document);
+
+    // 4. ReactBits DecryptedText — Scramble-to-decode hover on Slash Commands
+    const DECRYPT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/_";
+    function attachDecrypt(root = document) {
+      if (!finePointer || reduceMotion) return;
+      root.querySelectorAll(".cmd-card").forEach((card) => {
+        if (card.dataset.rbDecrypt) return;
+        card.dataset.rbDecrypt = "1";
+        const nameEl = card.querySelector(".cmd-name");
+        if (!nameEl) return;
+        const original = nameEl.textContent;
+        let timer = null;
+        card.addEventListener("pointerenter", () => {
+          if (timer) clearInterval(timer);
+          let iter = 0;
+          timer = setInterval(() => {
+            nameEl.textContent = original
+              .split("")
+              .map((ch, idx) => (idx < iter ? original[idx] : DECRYPT_CHARS[Math.floor(Math.random() * DECRYPT_CHARS.length)]))
+              .join("");
+            iter += 1.4;
+            if (iter >= original.length) {
+              clearInterval(timer);
+              timer = null;
+              nameEl.textContent = original;
+            }
+          }, 26);
+        });
+        card.addEventListener("pointerleave", () => {
+          if (timer) { clearInterval(timer); timer = null; }
+          nameEl.textContent = original;
+        });
+      });
+    }
+    attachDecrypt(document);
+
+    // Re-attach Spotlight + DecryptedText whenever command filter/search re-renders
+    const _origRenderCmds = renderCmds;
+    renderCmds = function(cat = activeCat) {
+      _origRenderCmds(cat);
+      attachSpotlights(cmdGrid);
+      attachDecrypt(cmdGrid);
+    };
+
+    // 5. ReactBits TiltedCard + GlareHover — Tactile 3D tilt on Hero Discord Panel
+    (function initTiltedCard() {
+      const card = document.getElementById("hero-tilt-card");
+      if (!card || !finePointer || reduceMotion) return;
+      const MAX_TILT = 4.2;
+      card.addEventListener("pointermove", (e) => {
+        // Keep clicks/dropdowns rock-solid when interacting with controls
+        if (e.target.closest("select, option")) {
+          card.style.transform = "rotateX(0deg) rotateY(0deg)";
+          return;
+        }
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotY = (px - 0.5) * (MAX_TILT * 2);
+        const rotX = (0.5 - py) * (MAX_TILT * 2);
+        card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        card.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty("--glare-alpha", "1");
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "rotateX(0deg) rotateY(0deg)";
+        card.style.setProperty("--glare-alpha", "0");
+      }, { passive: true });
+    })();
+
+    // 6. ReactBits Magnet — Subtle magnetic cursor pull on Primary CTAs
+    (function initMagnet() {
+      if (!finePointer || reduceMotion) return;
+      document.querySelectorAll(".rb-magnet, .nav-right .cta-button").forEach((el) => {
+        el.classList.add("rb-magnet");
+        const strength = 0.22;
+        el.addEventListener("pointermove", (e) => {
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+          el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        }, { passive: true });
+        el.addEventListener("pointerleave", () => {
+          el.style.transform = "translate3d(0, 0, 0)";
+        }, { passive: true });
+      });
+    })();
+
+    // 7. ReactBits ClickSpark — Crisp radial micro-sparks on click (idle = 0% CPU)
+    (function initClickSpark() {
+      const canvas = document.getElementById("rb-spark-canvas");
+      if (!canvas || reduceMotion) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const sparks = [];
+      let rafId = 0;
+      const DURATION = 380;
+      const COUNT = 8;
+      const RADIUS = 18;
+
+      function tick(now) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          const p = (now - s.t0) / DURATION;
+          if (p >= 1) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          const ease = 1 - Math.pow(1 - p, 3);
+          const dist = ease * RADIUS;
+          const len = 7 * (1 - ease);
+          const x1 = s.x + Math.cos(s.a) * dist;
+          const y1 = s.y + Math.sin(s.a) * dist;
+          const x2 = s.x + Math.cos(s.a) * (dist + len);
+          const y2 = s.y + Math.sin(s.a) * (dist + len);
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = Math.max(0, 1 - p);
+          ctx.lineWidth = 1.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        if (sparks.length > 0) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = 0;
+        }
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        const now = performance.now();
+        for (let i = 0; i < COUNT; i++) {
+          sparks.push({
+            x: e.clientX,
+            y: e.clientY,
+            a: (Math.PI * 2 * i) / COUNT + (Math.random() * 0.2 - 0.1),
+            t0: now,
+            color: i % 2 === 0 ? "#60A5FA" : "#FFFFFF",
+          });
+        }
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }, { passive: true });
+    })();
   </script>
 </body>
 </html>
